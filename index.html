@@ -18,10 +18,17 @@ a{color:#1E3A8A}a:hover{color:#172554}
 .card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(30,36,51,0.14)}
 .btn{transition:transform .2s ease, filter .2s ease}
 .btn:hover{transform:translateY(-2px);filter:brightness(0.96)}
-.float1{animation:float 6s ease-in-out infinite}
-.float2{animation:float 7s ease-in-out infinite reverse}
-.float3{animation:float 8s ease-in-out infinite}
-.bob{animation:bob 5s ease-in-out infinite}
+.float1{animation:float 4.6s ease-in-out 1}
+.float2{animation:float 4.8s ease-in-out 1 reverse}
+.float3{animation:float 5s ease-in-out 1}
+.bob{animation:bob 4.4s ease-in-out 1}
+html.motion-done .float1,html.motion-done .float2,html.motion-done .float3,html.motion-done .bob{animation:none}
+.skip-link{position:absolute;right:-9999px;top:0;z-index:100;background:#1E3A8A;color:#FFFFFF !important;padding:10px 18px;border-radius:0 0 0 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{position:fixed;right:0;top:0}
+main:focus{outline:none}
+:focus-visible{outline:3px solid #1E3A8A;outline-offset:2px}
+[role=dialog]:focus{outline:none}
+[role=dialog] :focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(-2deg)}}
 @media (prefers-reduced-motion: reduce){.card,.btn,.float1,.float2,.float3,.bob{animation:none;transition:none}}
@@ -32,6 +39,7 @@ a{color:#1E3A8A}a:hover{color:#172554}
 <body>
 <div id="site-root">
 <div dir="rtl" style="font-family: 'Assistant', Arial, sans-serif; color: #1E2433; background: #FFFDF8; line-height: 1.5; text-align: right; overflow: hidden">
+<a href="#main" class="skip-link">דילוג לתוכן הראשי</a>
 
 <header style="background: #DBEAFE">
 <div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
@@ -45,6 +53,7 @@ a{color:#1E3A8A}a:hover{color:#172554}
 </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section style="background: #FFF7E6; position: relative">
 <div aria-hidden="true" class="float1" style="position: absolute; top: 30px; right: 4%; width: 90px; height: 90px; border-radius: 50%; background: #FED7AA; opacity: 0.6"></div>
 <div aria-hidden="true" class="float2" style="position: absolute; bottom: 60px; right: 42%; width: 46px; height: 46px; border-radius: 50%; background: #A7F3D0; opacity: 0.7"></div>
@@ -912,8 +921,10 @@ a{color:#1E3A8A}a:hover{color:#172554}
 </div>
 </section>
 
+</main>
+
 <footer style="background: #F1F5F9">
-<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 14px; color: #3B4256">© כל הזכויות שמורות לאביאל עמר, תשפ"ז.</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 14px; color: #3B4256">© כל הזכויות שמורות לאביאל עמר, תשפ"ז. · <a href="accessibility.html" style="color: #1E3A8A; font-weight: 700">הצהרת נגישות</a></div>
 </footer>
 
 
@@ -926,6 +937,7 @@ a{color:#1E3A8A}a:hover{color:#172554}
 </div>
 <template id="site-template">
 <div dir="rtl" style="font-family: 'Assistant', Arial, sans-serif; color: #1E2433; background: #FFFDF8; line-height: 1.5; text-align: right; overflow: hidden">
+<a href="#main" class="skip-link">דילוג לתוכן הראשי</a>
 
 <header style="background: #DBEAFE">
 <div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
@@ -939,6 +951,7 @@ a{color:#1E3A8A}a:hover{color:#172554}
 </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section style="background: #FFF7E6; position: relative">
 <div aria-hidden="true" class="float1" style="position: absolute; top: 30px; right: 4%; width: 90px; height: 90px; border-radius: 50%; background: #FED7AA; opacity: 0.6"></div>
 <div aria-hidden="true" class="float2" style="position: absolute; bottom: 60px; right: 42%; width: 46px; height: 46px; border-radius: 50%; background: #A7F3D0; opacity: 0.7"></div>
@@ -1100,8 +1113,10 @@ a{color:#1E3A8A}a:hover{color:#172554}
 </div>
 </section>
 
+</main>
+
 <footer style="background: #F1F5F9">
-<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 14px; color: #3B4256">© כל הזכויות שמורות לאביאל עמר, תשפ"ז.</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 14px; color: #3B4256">© כל הזכויות שמורות לאביאל עמר, תשפ"ז. · <a href="accessibility.html" style="color: #1E3A8A; font-weight: 700">הצהרת נגישות</a></div>
 </footer>
 
 <template data-sc="if" value="{{specOpen}}">
@@ -1667,6 +1682,77 @@ return {
   }, { passive: true });
   document.addEventListener('touchend', finish, { passive: true });
   document.addEventListener('touchcancel', finish, { passive: true });
+})();
+</script>
+<script>
+/* נגישות: ניהול מיקוד בחלונות, Esc, חיצים, מלכודת Tab, עצירת תנועה */
+(function () {
+  var root = document.getElementById('site-root');
+  var FOC = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,audio[controls],[tabindex]:not([tabindex="-1"])';
+  var stack = [];
+  function dlg() { var a = root.querySelectorAll('[role=dialog]'); return a.length ? a[a.length - 1] : null; }
+  function focusables(scope) {
+    return Array.prototype.filter.call(scope.querySelectorAll(FOC), function (el) { return !el.closest('[inert]') && el.getClientRects().length; });
+  }
+  function labelOf(el) { return el.getAttribute('aria-label') || el.textContent.trim(); }
+  function keyOf(el) {
+    if (!el || el === document.body || !root.contains(el)) return null;
+    var d = dlg(); var inD = !!(d && d.contains(el));
+    var list = focusables(inD ? d : root);
+    return { inDlg: inD, dlgLabel: inD ? d.getAttribute('aria-label') : null, i: list.indexOf(el), label: labelOf(el) };
+  }
+  function restore(scope, k) {
+    var list = focusables(scope); var el = list[k.i];
+    if (!el || labelOf(el) !== k.label) { el = null; for (var j = 0; j < list.length; j++) { if (labelOf(list[j]) === k.label) { el = list[j]; break; } } }
+    if (!el) el = list[k.i] || null;
+    if (el) el.focus({ preventScroll: true });
+    return !!el;
+  }
+  function focusIn(d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); }
+  function setInert(d) {
+    if (!d) return;
+    var n = d;
+    while (n && n !== root) {
+      var p = n.parentNode; if (!p) break;
+      Array.prototype.forEach.call(p.children, function (c) { if (c !== n && c.tagName !== 'SCRIPT' && c.tagName !== 'STYLE') c.setAttribute('inert', ''); });
+      n = p;
+    }
+  }
+  function count() { return root.querySelectorAll('[role=dialog]').length; }
+  var orig = window.render;
+  window.render = function () {
+    var before = dlg(); var bl = before ? before.getAttribute('aria-label') : null; var nb = count();
+    var k = keyOf(document.activeElement);
+    orig();
+    var d = dlg(); var na = count();
+    setInert(d);
+    if (na > nb) { stack.push(k); focusIn(d); }
+    else if (na < nb) { var o = stack.pop(); if (!(o && restore(d || root, o)) && d) focusIn(d); }
+    else if (d) { if (k && k.inDlg && bl === d.getAttribute('aria-label')) { if (!restore(d, k)) focusIn(d); } else focusIn(d); }
+    else if (k) restore(root, k);
+  };
+  document.addEventListener('keydown', function (e) {
+    var d = dlg(); if (!d) return;
+    if (e.key === 'Escape') {
+      var c = d.querySelector('button[aria-label="סגירה"]');
+      if (c) { e.preventDefault(); c.click(); }
+      return;
+    }
+    if (e.key === 'Tab') {
+      var list = focusables(d); if (!list.length) { e.preventDefault(); return; }
+      var first = list[0], last = list[list.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || a === d || !d.contains(a))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (a === last || !d.contains(a))) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.documentElement.getAttribute('data-swipe') === '1') {
+      var t = e.target; if (t && (t.tagName === 'AUDIO' || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      var want = e.key === 'ArrowLeft' ? ['העמוד הבא', 'השקף הבא'] : ['העמוד הקודם', 'השקף הקודם'];
+      var b = null; want.forEach(function (w) { b = b || d.querySelector('button[aria-label="' + w + '"]'); });
+      if (b && !b.disabled) { e.preventDefault(); b.click(); }
+    }
+  });
+  setTimeout(function () { document.documentElement.classList.add('motion-done'); }, 5000);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4006e3a48be24a8b938171188aaf41ed"}'></script><!-- End Cloudflare Web Analytics -->
