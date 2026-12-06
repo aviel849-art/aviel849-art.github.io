@@ -617,6 +617,7 @@ main,section[id]{scroll-margin-top:76px}
 <ul class="meta">
 <li><b>מתאים ל:</b> תלמידים על הרצף, בתפקוד בינוני</li>
 <li><b>יחידות:</b> 10 יחידות</li>
+<li><b>סדרה:</b> חוברת 1 מתוך 3</li>
 </ul>
 
 <div class="extras">
@@ -659,6 +660,7 @@ main,section[id]{scroll-margin-top:76px}
 <ul class="meta">
 <li><b>מתאים ל:</b> תלמידים על הרצף, בתפקוד בינוני</li>
 <li><b>יחידות:</b> 8 יחידות</li>
+<li><b>סדרה:</b> חוברת 2 מתוך 3 – המשך לחוברת 1</li>
 </ul>
 
 <div class="extras">
@@ -1155,6 +1157,7 @@ main,section[id]{scroll-margin-top:76px}
 <ul class="meta">
 <template data-sc="if" value="{{b.hasAudience}}"><li><b>מתאים ל:</b> {{b.audience}}</li></template>
 <li><b>יחידות:</b> {{b.units}}</li>
+<template data-sc="if" value="{{b.hasSeries}}"><li><b>סדרה:</b> {{b.series}}</li></template>
 </ul>
 <template data-sc="if" value="{{b.hasExtras}}">
 <div class="extras">
@@ -1579,7 +1582,7 @@ var list = [
   ],
   thumbIdx: [0, 2, 3],
   icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 6v6l4 2', desc: 'מסלול מדורג ללימוד קריאת שעון מחוגים, מזיהוי חלקי השעון ועד השעה המדויקת. מחוג שעות אדום, מחוג דקות כחול, ודף תרגול לכל שלב.' },
-{ name: 'מה קורה לי בפנים? – חוברת 1', group: 'sel', ord: 1, spec: 'sel', color: '#99F6E4', tint: '#F0FDFA', levels: false, hasLink: false, badge: 'יש גם כלי עבודה נלווים', badge2: 'יש גם מצגת נלווית', toolsBtn: '🧰 כלי עבודה נלווים', units: '10 יחידות', audience: 'תלמידים על הרצף, בתפקוד בינוני',
+{ name: 'מה קורה לי בפנים? – חוברת 1', group: 'sel', ord: 1, spec: 'sel', color: '#99F6E4', tint: '#F0FDFA', levels: false, hasLink: false, series: 'חוברת 1 מתוך 3', badge: 'יש גם כלי עבודה נלווים', badge2: 'יש גם מצגת נלווית', toolsBtn: '🧰 כלי עבודה נלווים', units: '10 יחידות', audience: 'תלמידים על הרצף, בתפקוד בינוני',
   pres: [
     { src: 'img/pres-sel-1.jpg', audio: 'audio/roi-sel-1.mp3', caption: 'פתיחה · רועי מציג את החוברת', alt: 'שקף הפתיחה, רועי מציג את החוברת מה קורה לי בפנים, עם סימן מים דוגמה' },
     { src: 'img/pres-sel-2.jpg', audio: 'audio/roi-sel-2.mp3', caption: 'פתיחה · ברוכים הבאים: ששת הרגשות', alt: 'שקף ששת הרגשות וצבע קבוע לכל רגש, עם סימן מים דוגמה' },
@@ -1604,7 +1607,7 @@ var list = [
   ],
   thumbIdx: [0, 1, 3],
   icon: 'M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.7 1.2 5 3c1.3-1.8 2.9-3 5-3c3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z', desc: 'עשר יחידות ללמידה רגשית־חברתית: נותנים שם לרגש, מודדים במדחום, נרגעים, מתמודדים עם כעס ושינוי, ובוחרים מה לעשות. עם סיפורים ודמויות קבועות.' },
-{ name: 'מה קורה לי בפנים? – חוברת 2', group: 'sel', ord: 2, spec: 'sel2', color: '#99F6E4', tint: '#F0FDFA', levels: false, hasLink: false, badge: 'יש גם כלי עבודה נלווים', badge2: 'יש גם מצגת נלווית', toolsBtn: '🧰 כלי עבודה נלווים', units: '8 יחידות', audience: 'תלמידים על הרצף, בתפקוד בינוני',
+{ name: 'מה קורה לי בפנים? – חוברת 2', group: 'sel', ord: 2, spec: 'sel2', color: '#99F6E4', tint: '#F0FDFA', levels: false, hasLink: false, series: 'חוברת 2 מתוך 3 – המשך לחוברת 1', badge: 'יש גם כלי עבודה נלווים', badge2: 'יש גם מצגת נלווית', toolsBtn: '🧰 כלי עבודה נלווים', units: '8 יחידות', audience: 'תלמידים על הרצף, בתפקוד בינוני',
   pres: [
     { src: 'img/pres-sel2-1.jpg', audio: 'audio/roi-sel2-1.mp3', caption: 'פתיחה · רועי מציג את החוברת', alt: 'שקף הפתיחה, רועי מציג את החוברת מה קורה לי בפנים? חוברת 2: זה אני, עם סימן מים דוגמה' },
     { src: 'img/pres-sel2-2.jpg', audio: 'audio/roi-sel2-2.mp3', caption: 'פתיחה · חדש: חוזקה ותכונה', alt: 'שקף חוזקה ותכונה, שני המושגים החדשים בחוברת, עם סימן מים דוגמה' },
@@ -1651,6 +1654,8 @@ var booklets = list.map(function (b, bi) {
     badge2: b.badge2 || '',
     badge: b.badge || '',
     hasAudience: hasAudience,
+    hasSeries: !!b.series,
+    series: b.series || '',
     samples: samples,
     thumbs: thumbs,
     hasSamples: hasSamples,
