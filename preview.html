@@ -129,9 +129,6 @@ main,section[id]{scroll-margin-top:76px}
 .card-desc{margin:0;color:var(--muted);font-size:16px}
 .meta{list-style:none;margin:0;padding:12px 14px;background:var(--bg);border-radius:14px;font-size:15px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
 .meta b{color:var(--ink)}
-.extras{display:flex;flex-wrap:wrap;gap:6px}
-.extra{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:700;color:var(--ct);background:#FFFFFF;border:1.5px solid var(--c);padding:3px 10px;border-radius:999px}
-.extra.dashed{border-style:dashed;border-color:#9CA3AF;color:var(--ink)}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .thumb{display:block;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;background:#FFFFFF;cursor:zoom-in;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
 .thumb:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(31,42,55,0.10)}
@@ -180,6 +177,14 @@ main,section[id]{scroll-margin-top:76px}
 
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none !important;animation:none !important}}
 @media (max-width:399px){.brand{white-space:normal;font-size:17px}.brand-mark{width:34px;height:34px}}
+.extras{display:flex;flex-wrap:wrap;gap:8px}
+.extra{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:700;line-height:1.3;color:#1F5F69;background:#E3F1F2;border:2px solid #9CCFD5;border-radius:12px;padding:8px 14px}
+.extra .x-ico{font-size:17px;line-height:1}
+.extra.x-pres{color:#4C2F99;background:#EFEAFD;border-color:#BFAEF0}
+.extra.x-tools{color:#8A3B12;background:#FFEBDD;border-color:#F4A261}
+.extra.x-acc{color:#6B4E00;background:#FFF3D1;border-color:#E9C46A}
+.extra.x-font{color:#1F6B3A;background:#E6F5E9;border-color:#93CFA2}
+.extra.dashed{background:transparent;border:2px dashed #6B7280;color:#1F2A37}
 </style>
 <style>html[data-swipe="1"] [role=dialog]{touch-action:pan-y pinch-zoom}
 @media (max-width:600px){.pres-stage{padding:0 8px 64px !important}.pres-nav{top:auto !important;bottom:6px;transform:none !important}}</style>
@@ -280,7 +285,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם כלי תרגול נלווים</span>
+<span class="extra x-tools"><span class="x-ico" aria-hidden="true">🧰</span>יש גם כלי תרגול נלווים</span>
 
 </div>
 
@@ -323,7 +328,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם מצגת נלווית</span>
+<span class="extra x-pres"><span class="x-ico" aria-hidden="true">🔊</span>יש גם מצגת נלווית</span>
 
 </div>
 
@@ -401,7 +406,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם גרסה מונגשת</span>
+<span class="extra x-acc"><span class="x-ico" aria-hidden="true">🌟</span>יש גם גרסה מונגשת</span>
 
 </div>
 
@@ -444,7 +449,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>גופן מוגדל לקריאה נוחה</span>
+<span class="extra x-font"><span class="x-ico" aria-hidden="true">🔠</span>גופן מוגדל לקריאה נוחה</span>
 
 </div>
 
@@ -487,7 +492,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם גרסה מונגשת</span>
+<span class="extra x-acc"><span class="x-ico" aria-hidden="true">🌟</span>יש גם גרסה מונגשת</span>
 
 </div>
 
@@ -530,7 +535,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>גופן מוגדל לקריאה נוחה</span>
+<span class="extra x-font"><span class="x-ico" aria-hidden="true">🔠</span>גופן מוגדל לקריאה נוחה</span>
 
 </div>
 
@@ -580,8 +585,8 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם כלי עבודה נלווים</span>
-<span class="extra"><span aria-hidden="true">✓</span>יש גם מצגת נלווית</span>
+<span class="extra x-tools"><span class="x-ico" aria-hidden="true">🧰</span>יש גם כלי עבודה נלווים</span>
+<span class="extra x-pres"><span class="x-ico" aria-hidden="true">🔊</span>יש גם מצגת נלווית</span>
 </div>
 
 <div class="thumbs">
@@ -623,7 +628,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם כלי עבודה נלווים</span>
+<span class="extra x-tools"><span class="x-ico" aria-hidden="true">🧰</span>יש גם כלי עבודה נלווים</span>
 
 </div>
 
@@ -748,7 +753,7 @@ main,section[id]{scroll-margin-top:76px}
 
 <div class="extras">
 
-<span class="extra"><span aria-hidden="true">✓</span>2 חלקים מדורגים</span>
+<span class="extra"><span class="x-ico" aria-hidden="true">📶</span>2 חלקים מדורגים</span>
 
 
 
@@ -800,8 +805,8 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם גרסה מונגשת</span>
-<span class="extra"><span aria-hidden="true">✓</span>יש גם מצגת נלווית</span>
+<span class="extra x-acc"><span class="x-ico" aria-hidden="true">🌟</span>יש גם גרסה מונגשת</span>
+<span class="extra x-pres"><span class="x-ico" aria-hidden="true">🔊</span>יש גם מצגת נלווית</span>
 </div>
 
 <div class="thumbs">
@@ -843,8 +848,8 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>גופן מוגדל לקריאה נוחה</span>
-<span class="extra"><span aria-hidden="true">✓</span>יש גם מצגת נלווית</span>
+<span class="extra x-font"><span class="x-ico" aria-hidden="true">🔠</span>גופן מוגדל לקריאה נוחה</span>
+<span class="extra x-pres"><span class="x-ico" aria-hidden="true">🔊</span>יש גם מצגת נלווית</span>
 </div>
 
 <div class="thumbs">
@@ -886,7 +891,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>יש גם גרסה מונגשת</span>
+<span class="extra x-acc"><span class="x-ico" aria-hidden="true">🌟</span>יש גם גרסה מונגשת</span>
 
 </div>
 
@@ -929,7 +934,7 @@ main,section[id]{scroll-margin-top:76px}
 
 
 
-<span class="extra"><span aria-hidden="true">✓</span>גופן מוגדל לקריאה נוחה</span>
+<span class="extra x-font"><span class="x-ico" aria-hidden="true">🔠</span>גופן מוגדל לקריאה נוחה</span>
 
 </div>
 
@@ -1125,11 +1130,11 @@ main,section[id]{scroll-margin-top:76px}
 </ul>
 <template data-sc="if" value="{{b.hasExtras}}">
 <div class="extras">
-<template data-sc="if" value="{{b.levels}}"><span class="extra"><span aria-hidden="true">✓</span>2 רמות</span></template>
-<template data-sc="if" value="{{b.parts}}"><span class="extra"><span aria-hidden="true">✓</span>2 חלקים מדורגים</span></template>
+<template data-sc="if" value="{{b.levels}}"><span class="extra"><span class="x-ico" aria-hidden="true">📶</span>2 רמות</span></template>
+<template data-sc="if" value="{{b.parts}}"><span class="extra"><span class="x-ico" aria-hidden="true">📶</span>2 חלקים מדורגים</span></template>
 <template data-sc="if" value="{{b.levelSoon}}"><span class="extra dashed">רמה נוספת בהכנה</span></template>
-<template data-sc="if" value="{{b.hasBadge}}"><span class="extra"><span aria-hidden="true">✓</span>{{b.badge}}</span></template>
-<template data-sc="if" value="{{b.hasBadge2}}"><span class="extra"><span aria-hidden="true">✓</span>{{b.badge2}}</span></template>
+<template data-sc="if" value="{{b.hasBadge}}"><span class="extra {{b.badgeCls}}"><span class="x-ico" aria-hidden="true">{{b.badgeIcon}}</span>{{b.badge}}</span></template>
+<template data-sc="if" value="{{b.hasBadge2}}"><span class="extra {{b.badge2Cls}}"><span class="x-ico" aria-hidden="true">{{b.badge2Icon}}</span>{{b.badge2}}</span></template>
 </div>
 </template>
 <div class="thumbs">
@@ -1647,6 +1652,9 @@ booklets.forEach(function (b) {
   var g = CAT[b.group] || {};
   b.catTitle = g.title; b.catIcon = g.icon; b.catBg = g.bg; b.catInk = g.ink;
   b.isAcc = /גרסה מונגשת/.test(b.name);
+  var ic = function (t) { return /מצגת/.test(t) ? '🔊' : /כלי/.test(t) ? '🧰' : /מונגשת/.test(t) ? '🌟' : /גופן/.test(t) ? '🔠' : '✓'; };
+  var cl = function (t) { return /מצגת/.test(t) ? 'x-pres' : /כלי/.test(t) ? 'x-tools' : /מונגשת/.test(t) ? 'x-acc' : /גופן/.test(t) ? 'x-font' : ''; };
+  b.badgeIcon = ic(b.badge || ''); b.badge2Icon = ic(b.badge2 || ''); b.badgeCls = cl(b.badge || ''); b.badge2Cls = cl(b.badge2 || '');
   b.hasExtras = !!(b.levels || b.parts || b.levelSoon || b.hasBadge || b.hasBadge2);
 });
 var fcat = st.cat || 'all';
