@@ -178,13 +178,17 @@ main,section[id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none !important;animation:none !important}}
 @media (max-width:399px){.brand{white-space:normal;font-size:17px}.brand-mark{width:34px;height:34px}}
 .extras{display:flex;flex-wrap:wrap;gap:8px}
-.extra{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:700;line-height:1.3;color:#1F5F69;background:#E3F1F2;border:2px solid #9CCFD5;border-radius:12px;padding:8px 14px}
+.extra,.mini-btn.x-pres,.mini-btn.x-tools{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:700;line-height:1.3;color:#1F5F69;background:#F0F8F9;border:1.5px solid #C5E3E7;border-radius:12px;padding:7px 14px}
 .extra .x-ico{font-size:17px;line-height:1}
-.extra.x-pres{color:#4C2F99;background:#EFEAFD;border-color:#BFAEF0}
-.extra.x-tools{color:#8A3B12;background:#FFEBDD;border-color:#F4A261}
-.extra.x-acc{color:#6B4E00;background:#FFF3D1;border-color:#E9C46A}
-.extra.x-font{color:#1F6B3A;background:#E6F5E9;border-color:#93CFA2}
-.extra.dashed{background:transparent;border:2px dashed #6B7280;color:#1F2A37}
+.extra.x-pres,.mini-btn.x-pres{color:#4C2F99;background:#F7F4FE;border-color:#DACFF8}
+.extra.x-tools,.mini-btn.x-tools{color:#8A3B12;background:#FFF5EE;border-color:#F8CBA8}
+.extra.x-acc{color:#6B4E00;background:#FFFAEA;border-color:#F1DDA0}
+.extra.x-font{color:#1F6B3A;background:#F2FAF4;border-color:#C2E4CB}
+.extra.dashed{background:transparent;border:1.5px dashed #6B7280;color:#1F2A37}
+.mini-btn.x-pres,.mini-btn.x-tools{min-height:44px;cursor:pointer;font-family:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.mini-btn.x-pres:hover,.mini-btn.x-tools:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(31,42,55,0.08)}
+.mini-btn.x-pres:hover{color:#3B2378}.mini-btn.x-tools:hover{color:#6E2E0D}
+.more{align-items:center}
 </style>
 <style>html[data-swipe="1"] [role=dialog]{touch-action:pan-y pinch-zoom}
 @media (max-width:600px){.pres-stage{padding:0 8px 64px !important}.pres-nav{top:auto !important;bottom:6px;transform:none !important}}</style>
@@ -308,7 +312,7 @@ main,section[id]{scroll-margin-top:76px}
 <div class="more">
 <button type="button" aria-label="פרטים מלאים על החוברת שעון מחוגים" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button>
 
-<button type="button" aria-label="כלי תרגול נלווים – שעון מחוגים" class="mini-btn"><span aria-hidden="true">🕒</span>כלי תרגול נלווים</button>
+<button type="button" aria-label="כלי תרגול נלווים – שעון מחוגים" class="mini-btn x-tools"><span aria-hidden="true">🕒</span>כלי תרגול נלווים</button>
 </div>
 
 </article>
@@ -350,7 +354,7 @@ main,section[id]{scroll-margin-top:76px}
 </div>
 <div class="more">
 <button type="button" aria-label="פרטים מלאים על החוברת מוגנות ברשת" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button>
-<button type="button" aria-label="מצגת לדוגמה עם רועי – מוגנות ברשת" class="mini-btn"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
+<button type="button" aria-label="מצגת לדוגמה עם רועי – מוגנות ברשת" class="mini-btn x-pres"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
 
 </div>
 
@@ -607,8 +611,8 @@ main,section[id]{scroll-margin-top:76px}
 </div>
 <div class="more">
 <button type="button" aria-label="פרטים מלאים על החוברת מה קורה לי בפנים? – חוברת 1" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button>
-<button type="button" aria-label="מצגת לדוגמה עם רועי – מה קורה לי בפנים? – חוברת 1" class="mini-btn"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
-<button type="button" aria-label="כלי עבודה נלווים – מה קורה לי בפנים? – חוברת 1" class="mini-btn"><span aria-hidden="true">🧰</span>כלי עבודה נלווים</button>
+<button type="button" aria-label="מצגת לדוגמה עם רועי – מה קורה לי בפנים? – חוברת 1" class="mini-btn x-pres"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
+<button type="button" aria-label="כלי עבודה נלווים – מה קורה לי בפנים? – חוברת 1" class="mini-btn x-tools"><span aria-hidden="true">🧰</span>כלי עבודה נלווים</button>
 </div>
 
 </article>
@@ -651,7 +655,7 @@ main,section[id]{scroll-margin-top:76px}
 <div class="more">
 <button type="button" aria-label="פרטים מלאים על החוברת מה קורה לי בפנים? – חוברת 2" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button>
 
-<button type="button" aria-label="כלי עבודה נלווים – מה קורה לי בפנים? – חוברת 2" class="mini-btn"><span aria-hidden="true">🧰</span>כלי עבודה נלווים</button>
+<button type="button" aria-label="כלי עבודה נלווים – מה קורה לי בפנים? – חוברת 2" class="mini-btn x-tools"><span aria-hidden="true">🧰</span>כלי עבודה נלווים</button>
 </div>
 
 </article>
@@ -827,7 +831,7 @@ main,section[id]{scroll-margin-top:76px}
 </div>
 <div class="more">
 <button type="button" aria-label="פרטים מלאים על החוברת בראשית" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button>
-<button type="button" aria-label="מצגת לדוגמה עם רועי – בראשית" class="mini-btn"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
+<button type="button" aria-label="מצגת לדוגמה עם רועי – בראשית" class="mini-btn x-pres"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
 
 </div>
 
@@ -870,7 +874,7 @@ main,section[id]{scroll-margin-top:76px}
 </div>
 <div class="more">
 <button type="button" aria-label="פרטים מלאים על החוברת בראשית – גרסה מונגשת" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button>
-<button type="button" aria-label="מצגת לדוגמה עם רועי – בראשית – גרסה מונגשת" class="mini-btn"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
+<button type="button" aria-label="מצגת לדוגמה עם רועי – בראשית – גרסה מונגשת" class="mini-btn x-pres"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button>
 
 </div>
 
@@ -1151,8 +1155,8 @@ main,section[id]{scroll-margin-top:76px}
 </div>
 <div class="more">
 <template data-sc="if" value="{{b.hasSpec}}"><button type="button" onClick="{{b.openSpec}}" aria-label="פרטים מלאים על החוברת {{b.name}}" class="link-btn">פרטים מלאים <span aria-hidden="true">←</span></button></template>
-<template data-sc="if" value="{{b.hasPres}}"><button type="button" onClick="{{b.openPres}}" aria-label="מצגת לדוגמה עם רועי – {{b.name}}" class="mini-btn"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button></template>
-<template data-sc="if" value="{{b.hasTools}}"><button type="button" onClick="{{b.openTools}}" aria-label="{{b.toolsText}} – {{b.name}}" class="mini-btn"><span aria-hidden="true">{{b.toolsIcon}}</span>{{b.toolsText}}</button></template>
+<template data-sc="if" value="{{b.hasPres}}"><button type="button" onClick="{{b.openPres}}" aria-label="מצגת לדוגמה עם רועי – {{b.name}}" class="mini-btn x-pres"><span aria-hidden="true">🔊</span>מצגת לדוגמה עם רועי</button></template>
+<template data-sc="if" value="{{b.hasTools}}"><button type="button" onClick="{{b.openTools}}" aria-label="{{b.toolsText}} – {{b.name}}" class="mini-btn x-tools"><span aria-hidden="true">{{b.toolsIcon}}</span>{{b.toolsText}}</button></template>
 </div>
 </template>
 </article>
