@@ -99,6 +99,11 @@ main,section[id]{scroll-margin-top:76px}
 /* סינון */
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 @media (min-width:760px){.filters{flex-wrap:wrap;overflow:visible}}
+.aud-tabs{flex-wrap:wrap;overflow:visible;padding-bottom:6px}
+.aud-note{margin:0 0 12px}
+.nav-desk a.nav-h{background:var(--brand-soft);color:var(--brand-d);border:1.5px solid #BCDADD;font-weight:800;font-size:17px}
+.nav-desk a.nav-h:hover{background:#D3E9EB}
+.nav-mob a.nav-h{color:var(--brand-d);font-weight:800;font-size:18px}
 .pill-f{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#FFFFFF;font-family:inherit;font-weight:600;font-size:16px;color:var(--ink);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .pill-f:hover{border-color:#BCDADD;background:#F7FBFB}
 .pill-f .cnt{font-size:13px;background:var(--bg);border-radius:999px;padding:1px 8px;color:var(--muted);font-weight:700}
@@ -239,7 +244,6 @@ main,section[id]{scroll-margin-top:76px}
 <body>
 <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
 <div id="site-root">
-
 <div dir="rtl">
 <a href="#main" class="skip-link">דילוג לתוכן הראשי</a>
 
@@ -248,6 +252,7 @@ main,section[id]{scroll-margin-top:76px}
 <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span>חוברות למידה | אביאל עמר</span></div>
 <nav aria-label="תפריט ראשי" class="nav-desk">
 <a href="#booklets">החוברות</a>
+<a href="#haredi" class="nav-h">לציבור החרדי</a>
 <a href="#custom">חוברת בהתאמה אישית</a>
 <a href="#about">קצת עליי</a>
 <a href="#contact">יצירת קשר</a>
@@ -291,6 +296,14 @@ main,section[id]{scroll-margin-top:76px}
 <p class="lead">לכל חוברת: תיאור קצר ועמודים לדוגמה. לקבלת החוברת המלאה – פנו אליי.</p>
 <p class="note">הפרטים שתשלחו ישמשו רק לשליחת החוברת ולמענה לפנייה, לפי <a href="privacy.html" style="font-weight:700">מדיניות הפרטיות</a>.</p>
 </div>
+<div id="haredi" class="filters aud-tabs" role="group" aria-label="בחירת קבוצת החוברות">
+
+<button type="button" class="pill-f" aria-pressed="true">כל החוברות <span class="cnt">17</span></button>
+
+<button type="button" class="pill-f" aria-pressed="false">לציבור החרדי <span class="cnt">5</span></button>
+
+</div>
+
 <div class="filters" role="group" aria-label="סינון החוברות לפי תחום">
 
 <button type="button" class="pill-f" aria-pressed="true">הכל <span class="cnt">17</span></button>
@@ -1124,8 +1137,6 @@ main,section[id]{scroll-margin-top:76px}
 
 
 </div>
-
-
 </div>
 <template id="site-template">
 <div dir="rtl">
@@ -1136,6 +1147,7 @@ main,section[id]{scroll-margin-top:76px}
 <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span>חוברות למידה | אביאל עמר</span></div>
 <nav aria-label="תפריט ראשי" class="nav-desk">
 <a href="#booklets">החוברות</a>
+<a href="#haredi" class="nav-h" onClick="{{navGo}}">לציבור החרדי</a>
 <a href="#custom">חוברת בהתאמה אישית</a>
 <a href="#about">קצת עליי</a>
 <a href="#contact">יצירת קשר</a>
@@ -1151,6 +1163,7 @@ main,section[id]{scroll-margin-top:76px}
 <template data-sc="if" value="{{menuOpen}}">
 <nav id="mobile-menu" aria-label="תפריט ראשי לנייד" class="nav-mob">
 <a href="#booklets" onClick="{{navGo}}">החוברות</a>
+<a href="#haredi" class="nav-h" onClick="{{navGo}}">לציבור החרדי</a>
 <a href="#custom" onClick="{{navGo}}">חוברת בהתאמה אישית</a>
 <a href="#about" onClick="{{navGo}}">קצת עליי</a>
 <a href="#contact" onClick="{{navGo}}">יצירת קשר</a>
@@ -1191,6 +1204,12 @@ main,section[id]{scroll-margin-top:76px}
 <p class="lead">לכל חוברת: תיאור קצר ועמודים לדוגמה. לקבלת החוברת המלאה – פנו אליי.</p>
 <p class="note">הפרטים שתשלחו ישמשו רק לשליחת החוברת ולמענה לפנייה, לפי <a href="privacy.html" style="font-weight:700">מדיניות הפרטיות</a>.</p>
 </div>
+<div id="haredi" class="filters aud-tabs" role="group" aria-label="בחירת קבוצת החוברות">
+<template data-sc="for" list="{{auds}}" as="a">
+<button type="button" class="pill-f" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}">{{a.title}} <span class="cnt">{{a.count}}</span></button>
+</template>
+</div>
+<template data-sc="if" value="{{isHaredi}}"><p class="note aud-note">גרסאות בנים של החוברות: לשון זכר בלבד, בלי איורים של בנות ונשים, ובמקום שיש איורים של בנים – בלבוש חרדי. החומר הלימודי זהה לחוברות הרגילות.</p></template>
 <div class="filters" role="group" aria-label="סינון החוברות לפי תחום">
 <template data-sc="for" list="{{filters}}" as="f">
 <button type="button" class="pill-f" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}"><template data-sc="if" value="{{f.hasIcon}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{f.iconPath}}"></path></svg></template>{{f.title}} <span class="cnt">{{f.count}}</span></button>
@@ -1698,7 +1717,83 @@ var list = [
     { src: 'img/a3074da3d8203906e00870c96653fd02.jpg', caption: 'כלי נלווה · טבלת תצפית למורה', alt: 'טבלת התצפית למורה, כלי נלווה לחוברת, עם סימן מים דוגמה' }
   ],
   thumbIdx: [0, 2, 4],
-  icon: 'M9 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M2 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5z M16 4.3a3.5 3.5 0 0 1 0 6.4 M18 13.8c2.4.8 4 2.9 4 6.2', desc: 'שמונה יחידות על הקשר עם אחרים: פונים ומקשיבים, מבקשים עזרה, אומרים "לא" בנימוס, פותרים מחלוקת, מתנצלים ועובדים יחד.' }
+  icon: 'M9 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M2 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5z M16 4.3a3.5 3.5 0 0 1 0 6.4 M18 13.8c2.4.8 4 2.9 4 6.2', desc: 'שמונה יחידות על הקשר עם אחרים: פונים ומקשיבים, מבקשים עזרה, אומרים "לא" בנימוס, פותרים מחלוקת, מתנצלים ועובדים יחד.' },
+{ haredi: true, name: 'בראשית', waName: 'בראשית – תפקוד בינוני – גרסה חרדית', group: 'tanach', ord: 1, spec: 'ber', color: '#A7F3D0', tint: '#ECFDF5', levels: false, badge: 'יש גם גרסה מונגשת', badge2: 'יש גם מצגת נלווית', levelSoon: false, units: '19 נושאים', audience: 'תלמידים על הרצף בתפקוד בינוני',
+  pres: [
+    { src: 'img/pres-berH-2.jpg', audio: 'audio/roi-ber-2.mp3', caption: 'פתיחה · ברוכים הבאים לספר בראשית', alt: 'שקף הפתיחה ברוכים הבאים לספר בראשית, עם סימן מים דוגמה' },
+    { src: 'img/pres-berH-4.jpg', audio: 'audio/roi-ber-4.mp3', caption: 'נושא 1 · פתיחת הנושא: בריאת העולם', alt: 'שקף פתיחת נושא 1 בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/pres-berH-5.jpg', audio: 'audio/roi-ber-5.mp3', caption: 'נושא 1 · מה מסופר בתורה? (חלק א׳)', alt: 'שקף הסיפור מה מסופר בתורה חלק א, עם סימן מים דוגמה' },
+    { src: 'img/pres-berH-6.jpg', audio: 'audio/roi-ber-6.mp3', caption: 'נושא 1 · מה מסופר בתורה? (חלק ב׳)', alt: 'שקף הסיפור מה מסופר בתורה חלק ב, עם סימן מים דוגמה' },
+    { src: 'img/pres-berH-7.jpg', audio: '', caption: 'נושא 1 · המילים החדשות', alt: 'שקף המילים החדשות של נושא 1, עם סימן מים דוגמה' },
+    { src: 'img/pres-berH-9.jpg', audio: 'audio/roi-ber-9.mp3', caption: 'נושא 1 · נלמד ונבין: דומם, צומח, חי, מדבר', alt: 'שקף נלמד ונבין דומם צומח חי מדבר, עם סימן מים דוגמה' }
+  ],
+  samples: [
+    { src: 'img/31b3b43fb272baa0fcbf4b309023c04a.jpg', caption: 'שער החוברת', alt: 'שער החוברת ספר בראשית, עם סימן מים דוגמה' },
+    { src: 'img/f998d5f156051ba71e2e8bc28501362f.jpg', caption: 'עמוד 6 · נושא 1: בריאת העולם', alt: 'עמוד 6 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/70d9c8226eb17edff9658e8a9d980747.jpg', caption: 'עמוד 7 · נושא 1: בריאת העולם', alt: 'עמוד 7 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/1e2fd392172b9ba8efed5c3d6250ff46.jpg', caption: 'עמוד 8 · נושא 1: בריאת העולם', alt: 'עמוד 8 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/de6c5cf2e9940bb1e5e0f472008748cb.jpg', caption: 'עמוד 9 · נושא 1: בריאת העולם', alt: 'עמוד 9 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/a81c4ce3f97983c03635dafa53c9eb55.jpg', caption: 'עמוד 10 · נושא 1: בריאת העולם', alt: 'עמוד 10 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/5be9e94a534ef029dbeb46000c5b0d3c.jpg', caption: 'עמוד 27 · נושא 6: לך לך', alt: 'עמוד 27 מתוך החוברת, נושא 6: לך לך, עם סימן מים דוגמה' },
+    { src: 'img/6406a6a8fac27be2a3e3e8ea3dab2a25.jpg', caption: 'עמוד 44 · נושא 10: עקדת יצחק', alt: 'עמוד 44 מתוך החוברת, נושא 10: עקדת יצחק, עם סימן מים דוגמה' },
+    { src: 'img/8f40133957639e719948bf216ef6e880.jpg', caption: 'עמוד 65 · נושא 15: יוסף ואחיו', alt: 'עמוד 65 מתוך החוברת, נושא 15: יוסף ואחיו, עם סימן מים דוגמה' }
+  ],
+  thumbIdx: [0, 1, 7],
+  icon: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4', desc: '19 נושאים מספר בראשית, מבריאת העולם ועד יוסף ואחיו. בכל נושא: סיפור בשפה פשוטה ומנוקדת, פסוק, מילים חדשות ושאלות.' },
+{ haredi: true, name: 'בראשית – גרסה מונגשת', waName: 'בראשית – גרסה מונגשת, תפקוד נמוך – גרסה חרדית', group: 'tanach', ord: 2, spec: 'berB', color: '#BBF7D0', tint: '#F0FDF4', levels: false, badge: 'גופן מוגדל לקריאה נוחה', badge2: 'יש גם מצגת נלווית', units: '19 נושאים', audience: 'תלמידים על הרצף בתפקוד נמוך, ותלמידי כיתות א׳–ב׳ בחינוך הרגיל',
+  pres: [
+    { src: 'img/pres-berBH-2.jpg', audio: 'audio/roi-berB-2.mp3', caption: 'פתיחה · ברוכים הבאים לספר בראשית', alt: 'שקף הפתיחה ברוכים הבאים לספר בראשית, גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/pres-berBH-4.jpg', audio: 'audio/roi-berB-4.mp3', caption: 'נושא 1 · פתיחת הנושא: בריאת העולם', alt: 'שקף פתיחת נושא 1 בריאת העולם, גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/pres-berBH-5.jpg', audio: 'audio/roi-berB-5.mp3', caption: 'נושא 1 · מה מסופר בתורה? (1)', alt: 'שקף הסיפור מה מסופר בתורה 1, גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/pres-berBH-6.jpg', audio: 'audio/roi-berB-6.mp3', caption: 'נושא 1 · מה מסופר בתורה? (2)', alt: 'שקף הסיפור מה מסופר בתורה 2, גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/pres-berBH-7.jpg', audio: '', caption: 'נושא 1 · מילים חדשות', alt: 'שקף המילים החדשות של נושא 1, גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/pres-berBH-9.jpg', audio: 'audio/roi-berB-9.mp3', caption: 'נושא 1 · נלמד ונבין: מה נברא בכל יום', alt: 'שקף נלמד ונבין עם טבלה מה נברא בכל יום, גרסה מונגשת, עם סימן מים דוגמה' }
+  ],
+  samples: [
+    { src: 'img/cf5bb8d39c0ebdf46baefefedd42680f.jpg', caption: 'שער החוברת', alt: 'שער החוברת ספר בראשית גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/1687957762260dda277982226d076029.jpg', caption: 'עמוד 8 · נושא 1: בריאת העולם', alt: 'עמוד 8 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/f355a3fcf923e86fd95bd93fd177221d.jpg', caption: 'עמוד 9 · נושא 1: בריאת העולם', alt: 'עמוד 9 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/6ebf69c39ae6002e46939f6474e1ad1e.jpg', caption: 'עמוד 10 · נושא 1: בריאת העולם', alt: 'עמוד 10 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/2c3e2276cc60626e3495f02aed6cb6bc.jpg', caption: 'עמוד 11 · נושא 1: בריאת העולם', alt: 'עמוד 11 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/8daf8d1e05c7bd378f1e8a12dcec331c.jpg', caption: 'עמוד 12 · נושא 1: בריאת העולם', alt: 'עמוד 12 מתוך החוברת, נושא 1: בריאת העולם, עם סימן מים דוגמה' },
+    { src: 'img/eb13989b67262017695a9ea46bd9a000.jpg', caption: 'עמוד 36 · נושא 6: לך לך', alt: 'עמוד 36 מתוך החוברת, נושא 6: לך לך, עם סימן מים דוגמה' },
+    { src: 'img/b97a7a6e93f0ff600b3fef9f55ab4898.jpg', caption: 'עמוד 57 · נושא 10: עקדת יצחק', alt: 'עמוד 57 מתוך החוברת, נושא 10: עקדת יצחק, עם סימן מים דוגמה' },
+    { src: 'img/f38439dac7a41a6c234cca7d16b84cdd.jpg', caption: 'עמוד 84 · נושא 15: יוסף ואחיו', alt: 'עמוד 84 מתוך החוברת, נושא 15: יוסף ואחיו, עם סימן מים דוגמה' }
+  ],
+  thumbIdx: [0, 1, 7],
+  icon: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4', desc: 'אותם 19 נושאים ומסרים, בשפה פשוטה יותר ועם איור ליד כל משפט. משימות פשוטות, בלי שאלות פתוחות.' },
+{ haredi: true, name: 'חנוכה – חג האורים', waName: 'חנוכה – חג האורים – תפקוד בינוני-גבוה – גרסה חרדית', group: 'tanach', ord: 3, spec: 'hanA', color: '#FDE68A', tint: '#FFFBEB', levels: false, badge: 'יש גם גרסה מונגשת', units: '8 נושאים', audience: 'תלמידים על הרצף בתפקוד בינוני-גבוה',
+  samples: [
+    { src: 'img/7b6aa50c910ed1f9035106147718dab9.jpg', caption: 'שער החוברת', alt: 'שער החוברת חנוכה – חג האורים, עם סימן מים דוגמה' },
+    { src: 'img/0fd6b9b078879c8ccd3fd62f2901fed6.jpg', caption: 'עמוד 11 · נושא 4: נס פך השמן', alt: 'עמוד 11 מתוך החוברת, נושא 4 נס פך השמן, עם סימן מים דוגמה' },
+    { src: 'img/49a7d6692bc4db01360890b018d0c398.jpg', caption: 'עמוד 12 · נושא 4: נס פך השמן', alt: 'עמוד 12 מתוך החוברת, נושא 4 נס פך השמן, עם סימן מים דוגמה' },
+    { src: 'img/6e622b34fd30af8dff474dd85ece4ca6.jpg', caption: 'עמוד 13 · נושא 5: הדלקת נרות חנוכה', alt: 'עמוד 13 מתוך החוברת, נושא 5 הדלקת נרות חנוכה, עם סימן מים דוגמה' },
+    { src: 'img/ff123a74a34cebfdcdc04d3d73edf7cd.jpg', caption: 'עמוד 14 · נושא 5: הדלקת נרות חנוכה', alt: 'עמוד 14 מתוך החוברת, נושא 5 הדלקת נרות חנוכה, עם סימן מים דוגמה' }
+  ],
+  thumbIdx: [0, 1, 3],
+  icon: 'M12 3v3 M12 8v8 M4 9v4 M7 9v4 M10 9v4 M14 9v4 M17 9v4 M20 9v4 M4 13c0 2 2 3 4 3h8c2 0 4-1 4-3 M12 16v4 M8 21h8', desc: 'חג החנוכה בשמונה נושאים, נר לכל נושא: הסיפור, הנסים, המצוות והמנהגים. בכל נושא: תוכן קצר ומנוקד ומשימות סיכום.' },
+{ haredi: true, name: 'חנוכה – גרסה מונגשת', waName: 'חנוכה – גרסה מונגשת, תפקוד נמוך – גרסה חרדית', group: 'tanach', ord: 4, spec: 'hanB', color: '#FCD34D', tint: '#FEF9E7', levels: false, badge: 'גופן מוגדל לקריאה נוחה', units: '8 נושאים', audience: 'תלמידים על הרצף בתפקוד נמוך',
+  samples: [
+    { src: 'img/b6788ecb35cc7d4d2872ae63286ed6e1.jpg', caption: 'שער החוברת', alt: 'שער החוברת חנוכה גרסה מונגשת, עם סימן מים דוגמה' },
+    { src: 'img/30bd592016715e9e2bc8e8f667ff536c.jpg', caption: 'עמוד 11 · נושא 4: נס פך השמן', alt: 'עמוד 11 מתוך החוברת, נושא 4 נס פך השמן, עם סימן מים דוגמה' },
+    { src: 'img/6d1156ce5a9e2583e5e59ac171088add.jpg', caption: 'עמוד 12 · נושא 4: נס פך השמן', alt: 'עמוד 12 מתוך החוברת, נושא 4 נס פך השמן, עם סימן מים דוגמה' },
+    { src: 'img/d5d5c98a2ea3c8c2d2de48e16cb21df4.jpg', caption: 'עמוד 13 · נושא 5: הדלקת נרות חנוכה', alt: 'עמוד 13 מתוך החוברת, נושא 5 הדלקת נרות חנוכה, עם סימן מים דוגמה' },
+    { src: 'img/4908eb666bb5a98e75f9cbe80858d4d9.jpg', caption: 'עמוד 14 · נושא 5: הדלקת נרות חנוכה', alt: 'עמוד 14 מתוך החוברת, נושא 5 הדלקת נרות חנוכה, עם סימן מים דוגמה' }
+  ],
+  thumbIdx: [0, 1, 3],
+  icon: 'M12 3v3 M12 8v8 M4 9v4 M7 9v4 M10 9v4 M14 9v4 M17 9v4 M20 9v4 M4 13c0 2 2 3 4 3h8c2 0 4-1 4-3 M12 16v4 M8 21h8', desc: 'אותם שמונה נושאים ומסרים, בטקסט קצר מאוד עם סמל תומך תקשורת ליד כל משפט. משימות פשוטות, בלי כתיבת משפטים.' },
+{ haredi: true, name: 'שברים בכיס', waName: 'שברים בכיס – גרסה חרדית', group: 'math', ord: 2, spec: 'fraction', color: '#DDD6FE', tint: '#F5F3FF', levels: false, hasLink: false, units: '12 פרקים', audience: 'תלמידים על הרצף, בתפקוד בינוני',
+  samples: [
+    { src: 'img/c35f2091022f9a63774f61917c0e6a82.jpg', caption: 'שער החוברת', alt: 'שער החוברת שברים בכיס, עם סימן מים דוגמה' },
+    { src: 'img/92c7cf227c9d72602b4a6fe1c837f5eb.jpg', caption: 'עמוד 6 · פרק 1: חצי', alt: 'עמוד 6 מתוך החוברת, פרק 1 חצי, עם סימן מים דוגמה' },
+    { src: 'img/975b376a7d2a8bc6a587863bd9de3e13.jpg', caption: 'עמוד 8 · פרק 1: חצי – תרגול', alt: 'עמוד 8 מתוך החוברת, פרק 1 חצי תרגול, עם סימן מים דוגמה' },
+    { src: 'img/63f5fc2cf37c2837ba54cdfb6d8be426.jpg', caption: 'עמוד 22 · פרק 5: איזה חלק גדול יותר?', alt: 'עמוד 22 מתוך החוברת, פרק 5 איזה חלק גדול יותר, עם סימן מים דוגמה' },
+    { src: 'img/d678928ae6135339634d3b9b4295de8e.jpg', caption: 'עמוד 42 · פרק 10: שברים בכסף ובקניות', alt: 'עמוד 42 מתוך החוברת, פרק 10 שברים בכסף ובקניות, עם סימן מים דוגמה' },
+    { src: 'img/7412279b28642fe91d121e1be64ebfdc.jpg', caption: 'עמוד 46 · פרק 11: שברים במטבח', alt: 'עמוד 46 מתוך החוברת, פרק 11 שברים במטבח, עם סימן מים דוגמה' },
+    { src: 'img/dc90746771d483f5f932270a3a17f886.jpg', caption: 'עמוד 58 · כרטיס הצעדים שלי', alt: 'עמוד 58 מתוך החוברת, כרטיס הצעדים שלי, עם סימן מים דוגמה' }
+  ],
+  thumbIdx: [0, 1, 4],
+  icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 2v20 M12 12h10', desc: '12 פרקים מדורגים על שברים בחיים: חצי, שליש, רבע ושברים גדולים מ־1, בכסף, במטבח ובטיול. בכל פרק: הסבר, דוגמה, כלל הזהב ותרגול.' }
 ];
 var self = this;
 var WA = function (n) { return 'https://wa.me/972502742033?text=' + encodeURIComponent('שלום אביאל, אשמח לקבל את חוברת ' + n + ' 😊\nשם מלא: \nכתובת מייל: '); };
@@ -1780,7 +1875,9 @@ booklets.forEach(function (b) {
 });
 var fcat = st.cat || 'all';
 var facc = !!st.acc;
-var passAcc = function (b) { return !facc || b.isAcc; };
+var aud = (st.aud !== undefined) ? st.aud : ((typeof location !== 'undefined' && location.hash === '#haredi') ? 'h' : 'all');
+var passAud = function (b) { return (aud === 'h') === !!b.haredi; };
+var passAcc = function (b) { return passAud(b) && (!facc || b.isAcc); };
 var byOrd = function (x, y) { return (x.ord || 0) - (y.ord || 0); };
 var groups = GROUPS.map(function (g) {
   var items = booklets.filter(function (b) { return b.group === g.key && passAcc(b) && (fcat === 'all' || fcat === g.key); }).sort(byOrd);
@@ -1790,7 +1887,7 @@ var shownCount = groups.reduce(function (n, g) { return n + g.items.length; }, 0
 var pick = function (k) { return function () { self.setState({ cat: k }); }; };
 var filters = [{ key: 'all', title: 'הכל', icon: '', hasIcon: false, count: booklets.filter(passAcc).length }].concat(GROUPS.map(function (g) {
   return { key: g.key, title: g.title, icon: g.icon, iconPath: g.iconPath, hasIcon: true, count: booklets.filter(function (b) { return b.group === g.key && passAcc(b); }).length };
-})).filter(function (f) { return f.key === 'all' || booklets.some(function (b) { return b.group === f.key; }); }).map(function (f) {
+})).filter(function (f) { return f.key === 'all' || booklets.some(function (b) { return b.group === f.key && passAud(b); }); }).map(function (f) {
   return Object.assign(f, { pressed: String(fcat === f.key), pick: pick(f.key) });
 });
 var heroPages = [
@@ -1842,6 +1939,8 @@ return {
   groups: groups,
   filters: filters,
   icons: ICON,
+  auds: [{ key: 'all', title: 'כל החוברות' }, { key: 'h', title: 'לציבור החרדי' }].map(function (a) { return { title: a.title, count: booklets.filter(function (b) { return (a.key === 'h') === !!b.haredi; }).length, pressed: String(aud === a.key), pick: function () { self.setState({ aud: a.key, cat: 'all' }); } }; }),
+  isHaredi: aud === 'h',
   accOnly: String(facc),
   toggleAcc: function () { self.setState({ acc: !facc }); },
   resultText: (shownCount === 1 ? 'מוצגת חוברת אחת' : 'מוצגות ' + shownCount + ' חוברות'),
@@ -1855,7 +1954,7 @@ return {
   navGo: function (e) {
     var h = e.currentTarget.getAttribute('href');
     e.preventDefault();
-    self.setState({ menu: false });
+    if (h === '#haredi') self.setState({ menu: false, aud: 'h', cat: 'all' }); else self.setState({ menu: false });
     var t = document.querySelector(h);
     if (t) {
       var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
