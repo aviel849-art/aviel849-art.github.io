@@ -2,9 +2,16 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תנאי שימוש | חוברות למידה | אביאל עמר</title>
 <meta name="description" content="תנאי השימוש באתר חוברות למידה | אביאל עמר ובחוברות הלמידה: שימוש אישי בכיתה, זכויות יוצרים ובדיקת התאמה לפני שימוש.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="חוברות למידה">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="fonts/heebo.css">
 <style>
@@ -234,6 +241,25 @@ main,section[id]{scroll-margin-top:76px}
 .page-card a{font-weight:700}
 .page-card .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:10px}
 .nav-sub{display:flex;flex-wrap:wrap;gap:2px}
+/* אפליקציה: תפריט תחתון בנייד */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.appbar{display:none}
+@media (max-width:767px) and (min-height:421px){
+html{scroll-padding-top:67px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main,section[id]{scroll-margin-top:0}
+body{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
+.appbar{position:fixed;right:0;left:0;bottom:0;z-index:30;box-sizing:border-box;display:flex;justify-content:space-between;background:#FFFFFF;border-top:1px solid #DCD6CB;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.appbar a{flex:1 1 auto;min-width:48px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:13px;line-height:16px;font-weight:700;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.appbar a:focus-visible{outline-offset:-3px;border-radius:12px}
+.appbar .ab-i{width:52px;height:32px;border-radius:16px;display:grid;place-items:center}
+.appbar .ab-i svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.appbar a[aria-current]{color:var(--brand-d)}
+.appbar a[aria-current] .ab-i{background:#D3E9EB}
+.nav-mob a.in-bar{display:none}
+}
+/* בנייד הקישורים נמצאים בתפריט שלושת הקווים */
+.back-home{display:none}
+@media (max-width:767px){#sub-nav{display:none}.back-home{display:block;margin:0 0 6px}.back-home a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:16px}.back-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}}
 </style>
 </head>
 <body>
@@ -248,7 +274,7 @@ main,section[id]{scroll-margin-top:76px}
 <nav id="mobile-menu" aria-label="תפריט ראשי לנייד" class="nav-mob" hidden><a href="./">חזרה לדף הבית</a><a href="accessibility.html">נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page"><div class="page-card">
+<div class="page"><p class="back-home"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16 M14 6l6 6-6 6"></path></svg>חזרה לדף הבית</a></p><div class="page-card">
 
 <h1>תנאי שימוש</h1>
 <p>עודכן לאחרונה: 3 בדצמבר 2026.</p>
@@ -290,6 +316,13 @@ main,section[id]{scroll-margin-top:76px}
 <nav aria-label="קישורים משפטיים"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="mailto:aviel849@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA">פנייה בנושא פרטיות</a><a href="./">חזרה לדף הבית</a></nav>
 </div>
 </footer>
+<nav class="appbar" aria-label="תפריט תחתון">
+<a href="./"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8 M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg></span>בית</a>
+<a href="./#booklets"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span>החוברות</a>
+<a href="./#haredi"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4z M8 4h4v16H8z M13.2 5.2l3.8-1 4 15.4-3.8 1z M4 8h8"></path></svg></span>לציבור החרדי</a>
+<a href="./#custom"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z M14 6.5l3.5 3.5"></path></svg></span>התאמה אישית</a>
+<a href="./#contact"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z M9 12h.01 M13 12h.01 M17 12h.01"></path></svg></span>יצירת קשר</a>
+</nav>
 </div>
 <script>
 (function () {

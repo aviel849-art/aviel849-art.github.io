@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>חוברות למידה | אביאל עמר</title>
 <meta name="description" content="חוברות למידה מותאמות לתלמידים על הרצף, מאת אביאל עמר, מחנך בחינוך המיוחד עם ניסיון של 14 שנה ותואר שני בחינוך מיוחד וניהול מערכות חינוך. כישורי חיים, קריאה והבנת הנקרא, ותנ&quot;ך וחגים, עם עמודים לדוגמה.">
 <meta property="og:type" content="website">
@@ -16,6 +16,14 @@
 <meta property="og:image:alt" content="חוברות למידה | אביאל עמר – חלום שנרקם חוט אחרי חוט, ויש עוד בדרך">
 <link rel="canonical" href="https://aviel849-art.github.io/">
 <meta property="og:locale" content="he_IL">
+<script>document.documentElement.setAttribute("data-screen",{"#booklets":"booklets","#haredi":"booklets","#custom":"custom","#about":"about","#contact":"contact"}[location.hash]||"home")</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="חוברות למידה">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="fonts/heebo.css">
 <style>
@@ -237,6 +245,57 @@ main,section[id]{scroll-margin-top:76px}
 .s-tool b{font-size:18px}
 .s-tool-txt{flex:1 1 auto}
 .s-tool .btn{align-self:flex-start}
+/* אפליקציה: תפריט תחתון בנייד */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.appbar{display:none}
+@media (max-width:767px) and (min-height:421px){
+html{scroll-padding-top:67px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main,section[id]{scroll-margin-top:0}
+body{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
+.appbar{position:fixed;right:0;left:0;bottom:0;z-index:30;box-sizing:border-box;display:flex;justify-content:space-between;background:#FFFFFF;border-top:1px solid #DCD6CB;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.appbar a{flex:1 1 auto;min-width:48px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:13px;line-height:16px;font-weight:700;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.appbar a:focus-visible{outline-offset:-3px;border-radius:12px}
+.appbar .ab-i{width:52px;height:32px;border-radius:16px;display:grid;place-items:center}
+.appbar .ab-i svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.appbar a[aria-current]{color:var(--brand-d)}
+.appbar a[aria-current] .ab-i{background:#D3E9EB}
+.nav-mob a.in-bar{display:none}
+}
+.acc-note{display:none}
+/* אפליקציה: בנייד כל פריט בתפריט התחתון הוא מסך נפרד */
+@media (max-width:767px) and (min-height:421px){
+html[data-screen] main>section{display:none}
+html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-screen=custom] #custom,html[data-screen=about] #about,html[data-screen=contact] #contact{display:block}
+#custom,#about,#contact{padding-top:28px}
+.aud-tabs{display:none}
+.acc-note{display:block;flex:1 0 100%;margin:-6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+}
+/* אפליקציה: גלריה ומצגת בנייד */
+@media (max-width:767px){
+.v-head{height:auto !important;align-items:flex-start !important;padding:10px 12px !important}
+.v-title{white-space:normal !important;line-height:1.35}
+.v-title>span:first-child{display:block;font-size:18px !important}
+.v-sep{display:none}
+.p-head{padding:10px 12px !important}
+.p-title{white-space:normal !important;line-height:1.3;font-size:18px !important}
+.p-audio{box-sizing:border-box;width:100%;max-width:440px}
+.p-audio audio{flex:1 1 0;min-width:0;width:100%;max-width:none !important}
+}
+/* אפליקציה: כפתור התקנה והסבר לאייפון */
+.btn-install,.nav-mob .btn-install{display:none;background:#FBE9C2;color:var(--ink);border:2px solid var(--sun)}
+.btn-install:hover{background:#F8DFA6}
+@media (max-width:1179px){.can-install .btn-install{display:inline-flex}.can-install .nav-mob .btn-install{display:flex}}
+.sheet-wrap{position:fixed;inset:0;z-index:50;background:rgba(31,42,55,0.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:100%;overflow-y:auto;box-sizing:border-box;background:#FFFFFF;border-radius:24px 24px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:20px}
+.sheet-head{display:flex;align-items:center;gap:14px}
+.sheet-head img{width:56px;height:56px;border-radius:13px}
+.sheet h2{margin:0;font-size:25px}
+.sheet ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.sheet li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:28px}
+.sheet li>span:last-child{padding-top:2px}
+.sheet-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#FFFFFF;display:grid;place-items:center;font-family:'Heebo','Assistant',Arial,sans-serif;font-weight:700;font-size:16px}
+.sheet .btn:focus-visible{outline-color:var(--brand-d)}
+[role=dialog][style*="inset: 0"]{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 </style>
 <style>html[data-swipe="1"] [role=dialog]{touch-action:pan-y pinch-zoom}
 @media (max-width:600px){.pres-stage{padding:0 8px 64px !important}.pres-nav{top:auto !important;bottom:6px;transform:none !important}}</style>
@@ -269,7 +328,7 @@ main,section[id]{scroll-margin-top:76px}
 </header>
 
 <main id="main" tabindex="-1">
-<section class="hero">
+<section class="hero" id="home">
 <div class="wrap hero-in">
 <div>
 <h1>חוברות למידה מותאמות לתלמידים <span class="hl">על הרצף</span></h1>
@@ -278,6 +337,7 @@ main,section[id]{scroll-margin-top:76px}
 <a href="#booklets" class="btn btn-primary btn-lg">לצפייה בחוברות</a>
 <a href="#custom" class="btn btn-ghost btn-lg">התאמת חוברת אישית</a>
 <a href="#haredi" class="btn btn-ghost btn-lg">חוברות לציבור החרדי</a>
+<button type="button" class="btn btn-install btn-lg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true">
@@ -321,8 +381,9 @@ main,section[id]{scroll-margin-top:76px}
 
 </div>
 <div class="filter-row">
-<button type="button" class="switch" role="switch" aria-checked="false"><span class="track" aria-hidden="true"></span>גרסאות מונגשות בלבד</button>
+<button type="button" class="switch" role="switch" aria-describedby="acc-note" aria-checked="false"><span class="track" aria-hidden="true"></span>גרסאות מונגשות בלבד</button>
 <p class="result" aria-hidden="true">מוצגות 17 חוברות</p>
+<p class="acc-note" id="acc-note">גרסה פשוטה יותר של חוברת קיימת, לתלמידים בתפקוד נמוך</p>
 </div>
 
 
@@ -1131,6 +1192,13 @@ main,section[id]{scroll-margin-top:76px}
 <nav aria-label="קישורים משפטיים"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="mailto:aviel849@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA">פנייה בנושא פרטיות</a></nav>
 </div>
 </footer>
+<nav class="appbar" aria-label="תפריט תחתון">
+<a href="#home"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8 M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg></span>בית</a>
+<a href="#booklets"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span>החוברות</a>
+<a href="#haredi"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4z M8 4h4v16H8z M13.2 5.2l3.8-1 4 15.4-3.8 1z M4 8h8"></path></svg></span>לציבור החרדי</a>
+<a href="#custom"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z M14 6.5l3.5 3.5"></path></svg></span>התאמה אישית</a>
+<a href="#contact"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z M9 12h.01 M13 12h.01 M17 12h.01"></path></svg></span>יצירת קשר</a>
+</nav>
 
 
 
@@ -1163,30 +1231,32 @@ main,section[id]{scroll-margin-top:76px}
 </div>
 <template data-sc="if" value="{{menuOpen}}">
 <nav id="mobile-menu" aria-label="תפריט ראשי לנייד" class="nav-mob">
-<a href="#booklets" onClick="{{navGo}}">החוברות</a>
-<a href="#haredi" class="nav-h" onClick="{{navGo}}">לציבור החרדי</a>
-<a href="#custom" onClick="{{navGo}}">חוברת בהתאמה אישית</a>
+<a href="#booklets" class="in-bar" onClick="{{navGo}}">החוברות</a>
+<a href="#haredi" class="nav-h in-bar" onClick="{{navGo}}">לציבור החרדי</a>
+<a href="#custom" class="in-bar" onClick="{{navGo}}">חוברת בהתאמה אישית</a>
 <a href="#about" onClick="{{navGo}}">קצת עליי</a>
-<a href="#contact" onClick="{{navGo}}">יצירת קשר</a>
+<a href="#contact" class="in-bar" onClick="{{navGo}}">יצירת קשר</a>
 <a href="accessibility.html">נגישות</a>
 <a href="privacy.html" class="small">מדיניות פרטיות</a>
 <a href="terms.html" class="small">תנאי שימוש</a>
 <a href="mailto:aviel849@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA" class="small">פנייה בנושא פרטיות</a>
+<button type="button" class="btn btn-install" onClick="{{openInstall}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
 <a href="https://wa.me/972502742033?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%90%D7%AA%D7%A8%20%D7%94%D7%97%D7%95%D7%91%D7%A8%D7%95%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%97%D7%95%D7%91%D7%A8%D7%AA%20%F0%9F%98%8A%0A%D7%A9%D7%9D%20%D7%9E%D7%9C%D7%90%3A%20%0A%D7%9B%D7%AA%D7%95%D7%91%D7%AA%20%D7%9E%D7%99%D7%99%D7%9C%3A%20%0A%D7%94%D7%97%D7%95%D7%91%D7%A8%D7%AA%20%D7%A9%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%AA%20%D7%90%D7%95%D7%AA%D7%99%3A%20" target="_blank" rel="noopener" class="btn btn-wa" aria-label="שלחו הודעה בוואטסאפ (נפתח בוואטסאפ)"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>שלחו הודעה בוואטסאפ</a>
 </nav>
 </template>
 </header>
 
 <main id="main" tabindex="-1">
-<section class="hero">
+<section class="hero" id="home">
 <div class="wrap hero-in">
 <div>
 <h1>חוברות למידה מותאמות לתלמידים <span class="hl">על הרצף</span></h1>
 <p class="hero-sub">חוברות שנכתבו ונבנו לתלמידים בבית ספר תקשורתי, ברמות תפקוד שונות: שפה פשוטה, מבנה קבוע והתקדמות בשלבים.</p>
 <div class="hero-btns">
-<a href="#booklets" class="btn btn-primary btn-lg">לצפייה בחוברות</a>
-<a href="#custom" class="btn btn-ghost btn-lg">התאמת חוברת אישית</a>
+<a href="#booklets" class="btn btn-primary btn-lg" onClick="{{navGo}}">לצפייה בחוברות</a>
+<a href="#custom" class="btn btn-ghost btn-lg" onClick="{{navGo}}">התאמת חוברת אישית</a>
 <a href="#haredi" class="btn btn-ghost btn-lg" onClick="{{navGo}}">חוברות לציבור החרדי</a>
+<button type="button" class="btn btn-install btn-lg" onClick="{{openInstall}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true">
@@ -1202,7 +1272,7 @@ main,section[id]{scroll-margin-top:76px}
 <section id="booklets" class="sec" style="padding-top:28px">
 <div class="wrap">
 <div class="sec-head">
-<h2 class="sec-title">החוברות</h2>
+<h2 class="sec-title">{{bookTitle}}</h2>
 <p class="lead">לכל חוברת: תיאור קצר ועמודים לדוגמה. לקבלת החוברת המלאה – פנו אליי.</p>
 <p class="note">הפרטים שתשלחו ישמשו רק לשליחת החוברת ולמענה לפנייה, לפי <a href="privacy.html" style="font-weight:700">מדיניות הפרטיות</a>.</p>
 </div>
@@ -1218,8 +1288,9 @@ main,section[id]{scroll-margin-top:76px}
 </template>
 </div>
 <div class="filter-row">
-<button type="button" class="switch" role="switch" aria-checked="{{accOnly}}" onClick="{{toggleAcc}}"><span class="track" aria-hidden="true"></span>גרסאות מונגשות בלבד</button>
+<button type="button" class="switch" role="switch" aria-describedby="acc-note" aria-checked="{{accOnly}}" onClick="{{toggleAcc}}"><span class="track" aria-hidden="true"></span>גרסאות מונגשות בלבד</button>
 <p class="result" aria-hidden="true">{{resultText}}</p>
+<p class="acc-note" id="acc-note">גרסה פשוטה יותר של חוברת קיימת, לתלמידים בתפקוד נמוך</p>
 </div>
 <template data-sc="if" value="{{noResults}}"><div class="empty">אין חוברות שמתאימות לבחירה הזו. אפשר לבחור תחום אחר או לכבות את הסינון.</div></template>
 <template data-sc="for" list="{{groups}}" as="g">
@@ -1332,6 +1403,27 @@ main,section[id]{scroll-margin-top:76px}
 <nav aria-label="קישורים משפטיים"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="mailto:aviel849@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA">פנייה בנושא פרטיות</a></nav>
 </div>
 </footer>
+<nav class="appbar" aria-label="תפריט תחתון">
+<a href="#home" onClick="{{navGo}}"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8 M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg></span>בית</a>
+<a href="#booklets" onClick="{{navGo}}"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span>החוברות</a>
+<a href="#haredi" onClick="{{navGo}}"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4z M8 4h4v16H8z M13.2 5.2l3.8-1 4 15.4-3.8 1z M4 8h8"></path></svg></span>לציבור החרדי</a>
+<a href="#custom" onClick="{{navGo}}"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z M14 6.5l3.5 3.5"></path></svg></span>התאמה אישית</a>
+<a href="#contact" onClick="{{navGo}}"><span class="ab-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z M9 12h.01 M13 12h.01 M17 12h.01"></path></svg></span>יצירת קשר</a>
+</nav>
+<template data-sc="if" value="{{iosOpen}}">
+<div class="sheet-wrap">
+<div role="dialog" aria-modal="true" aria-label="התקנה באייפון" class="sheet">
+<div class="sheet-head"><img src="icons/icon-192.png" alt=""><h2>התקנה באייפון</h2></div>
+<ol>
+<li><span class="sheet-n" aria-hidden="true">1</span><span>פותחים את האתר בדפדפן ספארי.</span></li>
+<li><span class="sheet-n" aria-hidden="true">2</span><span>מקישים על <b>כפתור השיתוף</b> (ריבוע עם חץ למעלה). לא רואים אותו? מקישים קודם על <b>"עוד"</b> (שלוש נקודות), ואז על <b>"שיתוף"</b>.</span></li>
+<li><span class="sheet-n" aria-hidden="true">3</span><span>גוללים ומקישים על <b>"הוספה למסך הבית"</b>.</span></li>
+<li><span class="sheet-n" aria-hidden="true">4</span><span>מוודאים שהאפשרות <b>"פתיחה ביישום רשת"</b> מופעלת, ומקישים על <b>"הוסף"</b>.</span></li>
+</ol>
+<button type="button" class="btn btn-primary btn-lg" onClick="{{closeIos}}">הבנתי</button>
+</div>
+</div>
+</template>
 
 <template data-sc="if" value="{{specOpen}}">
 <div role="dialog" aria-modal="true" aria-label="{{spec.name}}" class="dlg-wrap">
@@ -1404,8 +1496,8 @@ main,section[id]{scroll-margin-top:76px}
 
 <template data-sc="if" value="{{viewerOpen}}">
 <div role="dialog" aria-modal="true" aria-label="{{viewerTitle}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(30,36,51,0.92); display: flex; flex-direction: column">
-<div style="flex: none; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 12px; color: #FFFFFF">
-<div style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-family: 'Heebo', 'Assistant', Arial, sans-serif; font-size: 20px; font-weight: 700">{{viewerTitle}}</span> · {{viewerCaption}}</div>
+<div class="v-head" style="flex: none; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 12px; color: #FFFFFF">
+<div class="v-title" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-family: 'Heebo', 'Assistant', Arial, sans-serif; font-size: 20px; font-weight: 700">{{viewerTitle}}</span><span class="v-sep"> · </span>{{viewerCap}} <span style="white-space: nowrap">{{viewerCount}}</span></div>
 <div style="display: flex; gap: 8px; flex: none">
 <button type="button" onClick="{{toggleZoom}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: none; background: #FFFFFF; color: #1E2433; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2433" stroke-width="2.5" stroke-linecap="round"><path d="M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M21 21l-6-6 M7 10h6"></path></svg>
@@ -1439,8 +1531,8 @@ main,section[id]{scroll-margin-top:76px}
 
 <template data-sc="if" value="{{presOpen}}">
 <div role="dialog" aria-modal="true" aria-label="{{presTitle}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(30,36,51,0.92); display: flex; flex-direction: column">
-<div style="flex: none; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 12px; color: #FFFFFF">
-<div style="font-family: 'Heebo', 'Assistant', Arial, sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{presTitle}}</div>
+<div class="p-head" style="flex: none; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 12px; color: #FFFFFF">
+<div class="p-title" style="font-family: 'Heebo', 'Assistant', Arial, sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{presTitle}}</div>
 <button type="button" onClick="{{closePres}}" aria-label="סגירה" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 2px 8px rgba(0,0,0,0.3)">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E2433" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12 M18 6L6 18"></path></svg>
 </button>
@@ -1457,9 +1549,9 @@ main,section[id]{scroll-margin-top:76px}
 </button>
 </div>
 <div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 8px 12px 14px; color: #FFFFFF">
-<div style="font-size: 16px; font-weight: 700; text-align: center">{{presCaption}}</div>
+<div style="font-size: 16px; font-weight: 700; text-align: center">{{presCap}} <span style="white-space: nowrap">{{presCount}}</span></div>
 <template data-sc="if" value="{{presHasAudio}}">
-<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #1E2433; border-radius: 999px; padding: 4px 6px 4px 14px">
+<div class="p-audio" style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #1E2433; border-radius: 999px; padding: 4px 6px 4px 14px">
 <span style="font-size: 16px; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{icons.speaker}}"></path></svg>רועי מסביר:</span>
 <audio controls preload="none" src="{{presAudio}}" aria-label="הקשבה להסבר של רועי לשקף הזה" style="height: 40px; max-width: 70vw"></audio>
 </div>
@@ -2062,7 +2154,10 @@ return {
   navGo: function (e) {
     var h = e.currentTarget.getAttribute('href');
     e.preventDefault();
-    if (h === '#haredi') self.setState({ menu: false, aud: 'h', cat: 'all' }); else self.setState({ menu: false });
+    if (window.appGo && window.appGo(h)) return;
+    if (h === '#haredi') self.setState({ menu: false, aud: 'h', cat: 'all' });
+    else if (h === '#booklets') self.setState(aud === 'h' ? { menu: false, aud: 'all', cat: 'all' } : { menu: false, aud: 'all' });
+    else self.setState({ menu: false, aud: aud });
     var t = document.querySelector(h);
     if (t) {
       var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2072,6 +2167,14 @@ return {
       if (history.replaceState) history.replaceState(null, '', h);
     }
   },
+  bookTitle: (aud === 'h' && window.matchMedia && window.matchMedia('(max-width:767px) and (min-height:421px)').matches) ? 'חוברות לציבור החרדי' : 'החוברות',
+  iosOpen: !!st.ios,
+  closeIos: function () { self.setState({ ios: false }); },
+  openInstall: function () {
+    var p = window.installPrompt;
+    if (p) { window.installPrompt = null; document.documentElement.classList.remove('can-install'); self.setState({ menu: false }); p.prompt(); }
+    else self.setState({ menu: false, ios: true });
+  },
   specOpen: !!sraw,
   spec: spec,
   closeSpec: function () { self.setState({ sb: null }); },
@@ -2079,7 +2182,8 @@ return {
   viewerTitle: vb ? ('עמודים לדוגמה – ' + vb.name) : '',
   viewerSrc: cur.src,
   viewerAlt: cur.alt,
-  viewerCaption: cur.caption + ' (' + (vp + 1) + ' מתוך ' + vs.length + ')',
+  viewerCap: cur.caption,
+  viewerCount: '(' + (vp + 1) + ' מתוך ' + vs.length + ')',
   closeViewer: function () { self.setState({ vb: null, vp: 0, zoom: false }); },
   viewerZoom: !!st.zoom,
   viewerFit: !st.zoom,
@@ -2094,7 +2198,8 @@ return {
   presAudio: pcur.audio,
   presHasAudio: !!pcur.audio,
   presNoAudio: !pcur.audio,
-  presCaption: pcur.caption + ' (' + (pp + 1) + ' מתוך ' + ps.length + ')',
+  presCap: pcur.caption,
+  presCount: '(' + (pp + 1) + ' מתוך ' + ps.length + ')',
   closePres: function () { self.setState({ pv: null, pp: 0 }); },
   nextSlide: pgo(1),
   prevSlide: pgo(-1)
@@ -2159,6 +2264,7 @@ return {
     document.documentElement.setAttribute('data-swipe', ((typeof st0.vb === 'number' && !st0.zoom) || typeof st0.pv === 'number') ? '1' : '0');
   };
   render();
+  window.siteState = function (p) { comp.setState(p); };
 
   // swipe between sample pages (viewer open, not zoomed); RTL: finger left->right = next page
   var sx = null, sy = null, lx = null, ly = null, multi = false;
@@ -2275,6 +2381,66 @@ return {
     var b = document.querySelector('#site-root .menu-btn[aria-expanded="true"]');
     if (b && !document.querySelector('#site-root [role=dialog]')) { e.preventDefault(); b.click(); b = document.querySelector('#site-root .menu-btn'); if (b) b.focus(); }
   });
+})();
+</script>
+<script>
+/* אפליקציה: מסכים ותפריט תחתון בנייד, התקנה, ומסך "אין חיבור" */
+(function () {
+  var root = document.getElementById('site-root'), de = document.documentElement;
+  var mq = window.matchMedia('(max-width:767px) and (min-height:421px)');
+  var SCREEN = { '#home': 'home', '#booklets': 'booklets', '#haredi': 'booklets', '#custom': 'custom', '#about': 'about', '#contact': 'contact' };
+  function mark() {
+    var c = '#' + de.getAttribute('data-screen');
+    if (c === '#booklets') { var h = root.querySelectorAll('.aud-tabs button')[1]; if (h && h.getAttribute('aria-pressed') === 'true') c = '#haredi'; }
+    root.querySelectorAll('.appbar a').forEach(function (a) {
+      if (a.getAttribute('href') === c) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  var orig = window.render;
+  window.render = function () { orig(); mark(); };
+  function show(h) {
+    de.setAttribute('data-screen', SCREEN[h]);
+    window.siteState(SCREEN[h] === 'booklets' ? { menu: false, aud: h === '#haredi' ? 'h' : 'all', cat: 'all', acc: false } : { menu: false });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    var t = document.getElementById(SCREEN[h]);
+    t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  }
+  window.appGo = function (h) {
+    if (!mq.matches || !SCREEN[h]) return false;
+    if ((location.hash || '#home') !== h) { try { history.pushState(null, '', h === '#home' ? location.pathname : h); } catch (e) {} }
+    show(h);
+    return true;
+  };
+  /* כפתור "חזרה" של הטלפון חוזר למסך הקודם */
+  function route() { var h = location.hash || '#home'; if (mq.matches && SCREEN[h]) show(h); }
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', route);
+  /* סיבוב הטלפון או שינוי גודל החלון */
+  var onMq = function () {
+    if (mq.matches) {
+      var cur = 'home';
+      ['booklets', 'custom', 'about', 'contact'].forEach(function (id) { if (last[id] <= 200) cur = id; });
+      de.setAttribute('data-screen', cur); window.siteState({}); window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      window.siteState({});
+      var s = de.getAttribute('data-screen'); if (s !== 'home') document.getElementById(s).scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  };
+  var last = {};
+  function pos() { if (!mq.matches && document.getElementById('home').getClientRects().length && document.getElementById('contact').getClientRects().length) ['booklets', 'custom', 'about', 'contact'].forEach(function (id) { last[id] = document.getElementById(id).getBoundingClientRect().top; }); }
+  window.addEventListener('scroll', pos, { passive: true }); pos();
+  if (mq.addEventListener) mq.addEventListener('change', onMq);
+  mark();
+
+  var standalone = navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (!standalone && /iPhone|iPod/.test(navigator.userAgent)) de.classList.add('can-install');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.installPrompt = e; de.classList.add('can-install'); });
+  window.addEventListener('appinstalled', function () { window.installPrompt = null; de.classList.remove('can-install'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var b = root.querySelector('.sheet .btn'); if (b) { e.preventDefault(); b.click(); }
+  });
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {}); });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4006e3a48be24a8b938171188aaf41ed"}'></script><!-- End Cloudflare Web Analytics -->
