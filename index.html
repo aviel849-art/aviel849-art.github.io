@@ -281,6 +281,9 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 .p-audio{box-sizing:border-box;width:100%;max-width:440px}
 .p-audio audio{flex:1 1 0;min-width:0;width:100%;max-width:none !important}
 }
+/* אפליקציה: כפתור שליחה לאחרים, רק בנייד */
+.btn-share{display:none}
+@media (max-width:767px) and (min-height:421px){.btn-share{display:inline-flex}}
 /* אפליקציה: כפתור התקנה והסבר לאייפון */
 .btn-install,.nav-mob .btn-install{display:none;background:#FBE9C2;color:var(--ink);border:2px solid var(--sun)}
 .btn-install:hover{background:#F8DFA6}
@@ -338,6 +341,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <a href="#custom" class="btn btn-ghost btn-lg">התאמת חוברת אישית</a>
 <a href="#haredi" class="btn btn-ghost btn-lg">חוברות לציבור החרדי</a>
 <button type="button" class="btn btn-install btn-lg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
+<button type="button" class="btn btn-ghost btn-lg btn-share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4"></path></svg>שליחת האפליקציה לאחרים</button>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true">
@@ -1257,6 +1261,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <a href="#custom" class="btn btn-ghost btn-lg" onClick="{{navGo}}">התאמת חוברת אישית</a>
 <a href="#haredi" class="btn btn-ghost btn-lg" onClick="{{navGo}}">חוברות לציבור החרדי</a>
 <button type="button" class="btn btn-install btn-lg" onClick="{{openInstall}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
+<button type="button" class="btn btn-ghost btn-lg btn-share" onClick="{{shareApp}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4"></path></svg>שליחת האפליקציה לאחרים</button>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true">
@@ -2170,6 +2175,12 @@ return {
   bookTitle: (aud === 'h' && window.matchMedia && window.matchMedia('(max-width:767px) and (min-height:421px)').matches) ? 'חוברות לציבור החרדי' : 'החוברות',
   iosOpen: !!st.ios,
   closeIos: function () { self.setState({ ios: false }); },
+  shareApp: function () {
+    var t = 'היי, רציתי לשתף אתכם באפליקציה "חוברות למידה" של אביאל עמר 📚\nחוברות מותאמות לתלמידים על הרצף, עם עמודים לדוגמה.\nפותחים את הקישור בטלפון, ואפשר להתקין משם למסך הבית:\nhttps://aviel849-art.github.io';
+    var wa = function () { window.location.href = 'https://wa.me/?text=' + encodeURIComponent(t); };
+    if (!navigator.share) { wa(); return; }
+    try { navigator.share({ text: t }).catch(function (e) { if (e && e.name !== 'AbortError' && e.name !== 'InvalidStateError') wa(); }); } catch (e) { wa(); }
+  },
   openInstall: function () {
     var p = window.installPrompt;
     if (p) { window.installPrompt = null; document.documentElement.classList.remove('can-install'); self.setState({ menu: false }); p.prompt(); }
