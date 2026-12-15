@@ -196,6 +196,7 @@ main,section[id]{scroll-margin-top:76px}
 .extra.x-tools,.mini-btn.x-tools{color:#8A3B12;background:#FFF5EE;border-color:#F8CBA8}
 .extra.x-acc{color:#6B4E00;background:#FFFAEA;border-color:#F1DDA0}
 .extra.x-font{color:#1F6B3A;background:#F2FAF4;border-color:#C2E4CB}
+.extra.x-uniq{color:#7A1F2B;background:#FBF1EF;border-color:#EBC9C3}
 .extra.dashed{background:transparent;border:1.5px dashed #6B7280;color:#1F2A37}
 .mini-btn.x-pres,.mini-btn.x-tools{min-height:44px;cursor:pointer;font-family:inherit;transition:transform .2s ease,box-shadow .2s ease}
 .mini-btn.x-pres:hover,.mini-btn.x-tools:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(31,42,55,0.08)}
@@ -374,7 +375,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 <button type="button" class="pill-f" aria-pressed="true">כל החוברות <span class="cnt">17</span></button>
 
-<button type="button" class="pill-f" aria-pressed="false">לציבור החרדי <span class="cnt">17</span></button>
+<button type="button" class="pill-f" aria-pressed="false">לציבור החרדי <span class="cnt">18</span></button>
 
 </div>
 
@@ -1296,7 +1297,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <button type="button" class="pill-f" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}">{{a.title}} <span class="cnt">{{a.count}}</span></button>
 </template>
 </div>
-<template data-sc="if" value="{{isHaredi}}"><p class="note aud-note">גרסאות בנים של החוברות: לשון זכר בלבד, בלי איורים של בנות ונשים, ובמקום שיש איורים של בנים – בלבוש חרדי. החומר הלימודי זהה לחוברות הרגילות. בנוסף, יש כאן חוברות שנכתבו במיוחד לציבור החרדי.</p></template>
+<template data-sc="if" value="{{isHaredi}}"><p class="note aud-note">גרסאות בנים של החוברות: לשון זכר בלבד, בלי איורים של בנות ונשים, ובמקום שיש איורים של בנים – בלבוש חרדי. החומר הלימודי זהה לחוברות הרגילות. בנוסף, יש כאן {{uniqCount}} חוברות שנכתבו במיוחד לציבור החרדי, ועליהן התגית „ייחודי לציבור החרדי”.</p></template>
 <div class="filters" role="group" aria-label="סינון החוברות לפי תחום">
 <template data-sc="for" list="{{filters}}" as="f">
 <button type="button" class="pill-f" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}"><template data-sc="if" value="{{f.hasIcon}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{f.iconPath}}"></path></svg></template>{{f.title}} <span class="cnt">{{f.count}}</span></button>
@@ -2009,7 +2010,7 @@ units: '14 פרקים', audience: 'תלמידי תיכון על הרצף, בתפ
   ],
   thumbIdx: [0, 1, 3],
   icon: 'M8 2h8v20H8z M12 6h.01 M12 12h.01 M12 18h.01', desc: '10 יחידות בשפה פשוטה, עם ניקוד מלא ותמונה ליד כל משפט: מדרכה, רמזור, מעבר חצייה, חגורה, אוטובוס, קסדה ובקשת עזרה.' },
-{ haredi: true, name: 'הלכות ברכות – ברכות ראשונות – חוברת 1', waName: 'הלכות ברכות – ברכות ראשונות – חוברת 1 – גרסה חרדית', group: 'halacha', ord: 1, spec: 'brachot1', color: '#BFDBFE', tint: '#EFF6FF', levels: false, hasLink: false, series: 'חוברת 1 מתוך 3', units: '9 יחידות', audience: 'תלמידים על הרצף, וכיתות נמוכות',
+{ haredi: true, name: 'הלכות ברכות – ברכות ראשונות – חוברת 1', waName: 'הלכות ברכות – ברכות ראשונות – חוברת 1 – גרסה חרדית', group: 'halacha', ord: 1, spec: 'brachot1', badge: 'ייחודי לציבור החרדי', color: '#BFDBFE', tint: '#EFF6FF', levels: false, hasLink: false, series: 'חוברת 1 מתוך 3', units: '9 יחידות', audience: 'תלמידים על הרצף, וכיתות נמוכות',
   samples: [
     { src: 'img/f5c308783ffa879d08e114078e1c0ce2.jpg', caption: 'שער החוברת', alt: 'שער החוברת הלכות ברכות – ברכות ראשונות – חוברת 1, עם סימן מים דוגמה' },
     { src: 'img/6860f0ebebf980bb6eb8cb677602cbb0.jpg', caption: 'עמוד 6 · יחידה 1: למה מברכים?', alt: 'עמוד 6 מתוך החוברת, יחידה 1 למה מברכים, עם סימן מים דוגמה' },
@@ -2020,7 +2021,7 @@ units: '14 פרקים', audience: 'תלמידי תיכון על הרצף, בתפ
   ],
   thumbIdx: [0, 1, 3],
   icon: 'M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z M6.6 9h10.8', desc: 'תשע יחידות על הברכות שלפני האכילה: למה מברכים, איך מברכים, מה מברכים על כל מאכל, ומה הסדר. בשפה פשוטה ובניקוד מלא.' },
-{ haredi: true, name: 'הלכות ברכות – ברכות אחרונות – חוברת 2', waName: 'הלכות ברכות – ברכות אחרונות – חוברת 2 – גרסה חרדית', group: 'halacha', ord: 2, spec: 'brachot2', color: '#BFDBFE', tint: '#EFF6FF', levels: false, hasLink: false, series: 'חוברת 2 מתוך 3 – המשך לחוברת 1', units: '4 יחידות', audience: 'תלמידים על הרצף, וכיתות נמוכות',
+{ haredi: true, name: 'הלכות ברכות – ברכות אחרונות – חוברת 2', waName: 'הלכות ברכות – ברכות אחרונות – חוברת 2 – גרסה חרדית', group: 'halacha', ord: 2, spec: 'brachot2', badge: 'ייחודי לציבור החרדי', color: '#BFDBFE', tint: '#EFF6FF', levels: false, hasLink: false, series: 'חוברת 2 מתוך 3 – המשך לחוברת 1', units: '4 יחידות', audience: 'תלמידים על הרצף, וכיתות נמוכות',
   samples: [
     { src: 'img/d6c6a622cc6d6be1ab2a47d2e1caa195.jpg', caption: 'שער החוברת', alt: 'שער החוברת הלכות ברכות – ברכות אחרונות – חוברת 2, עם סימן מים דוגמה' },
     { src: 'img/5b9b6a6ce3bbc6332f83141d3909b4a2.jpg', caption: 'עמוד 6 · יחידה 10: ברכת המזון', alt: 'עמוד 6 מתוך החוברת, יחידה 10 ברכת המזון, עם סימן מים דוגמה' },
@@ -2031,7 +2032,7 @@ units: '14 פרקים', audience: 'תלמידי תיכון על הרצף, בתפ
   ],
   thumbIdx: [0, 1, 3],
   icon: 'M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z M6.6 9h10.8', desc: 'ארבע יחידות על הברכות שאחרי האכילה והשתייה: ברכת המזון, על המחיה ועל העץ, על הגפן ובורא נפשות. בשפה פשוטה ובניקוד מלא.' },
-{ haredi: true, name: 'הלכות ברכות – ברכות בכל עת – חוברת 3', waName: 'הלכות ברכות – ברכות בכל עת – חוברת 3 – גרסה חרדית', group: 'halacha', ord: 3, spec: 'brachot3', color: '#BFDBFE', tint: '#EFF6FF', levels: false, hasLink: false, series: 'חוברת 3 מתוך 3 – המשך לחוברות 1 ו־2', units: '4 יחידות', audience: 'תלמידים על הרצף, וכיתות נמוכות',
+{ haredi: true, name: 'הלכות ברכות – ברכות בכל עת – חוברת 3', waName: 'הלכות ברכות – ברכות בכל עת – חוברת 3 – גרסה חרדית', group: 'halacha', ord: 3, spec: 'brachot3', badge: 'ייחודי לציבור החרדי', color: '#BFDBFE', tint: '#EFF6FF', levels: false, hasLink: false, series: 'חוברת 3 מתוך 3 – המשך לחוברות 1 ו־2', units: '4 יחידות', audience: 'תלמידים על הרצף, וכיתות נמוכות',
   samples: [
     { src: 'img/b533075e2d13e721a28e17d63f8e91e4.jpg', caption: 'שער החוברת', alt: 'שער החוברת הלכות ברכות – ברכות בכל עת – חוברת 3, עם סימן מים דוגמה' },
     { src: 'img/e92fc0c1d9cb9316ebcbcc3c54fd5f25.jpg', caption: 'עמוד 6 · יחידה 14: ברכות המצוות', alt: 'עמוד 6 מתוך החוברת, יחידה 14 ברכות המצוות, עם סימן מים דוגמה' },
@@ -2042,7 +2043,7 @@ units: '14 פרקים', audience: 'תלמידי תיכון על הרצף, בתפ
   ],
   thumbIdx: [0, 1, 3],
   icon: 'M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z M6.6 9h10.8', desc: 'ארבע יחידות על ברכות שאינן על אוכל ושתייה: ברכות המצוות, ברכות השבח וההודאה, ברכות הריח, וברכות הראייה והשמיעה. בשפה פשוטה ובניקוד מלא.' },
-{ haredi: true, name: 'פותחים גמרא – מבוא לגמרא', waName: 'פותחים גמרא – מבוא לגמרא', group: 'gemara', ord: 1, spec: 'gemara', color: '#F4D6B8', tint: '#FFF8EE', levels: false, hasLink: false, units: '17 יחידות', audience: 'תלמידים על הרצף בתפקוד גבוה, ומתחילים בחינוך הרגיל',
+{ haredi: true, name: 'פותחים גמרא – מבוא לגמרא', waName: 'פותחים גמרא – מבוא לגמרא', group: 'gemara', ord: 1, spec: 'gemara', badge: 'ייחודי לציבור החרדי', color: '#F4D6B8', tint: '#FFF8EE', levels: false, hasLink: false, units: '17 יחידות', audience: 'תלמידים על הרצף בתפקוד גבוה, ומתחילים בחינוך הרגיל',
   samples: [
     { src: 'img/a358b071751685a58c78f762fa8c450f.jpg', caption: 'שער החוברת', alt: 'שער החוברת פותחים גמרא – מבוא לגמרא, עם סימן מים דוגמה' },
     { src: 'img/68d9befc364ea71caa973d31470b6a3f.jpg', caption: 'עמוד 14 · יחידה 3: חלקי העמוד', alt: 'עמוד 14 מתוך החוברת, יחידה 3 חלקי העמוד, עמוד גמרא צבוע, עם סימן מים דוגמה' },
@@ -2129,8 +2130,8 @@ booklets.forEach(function (b) {
   var g = CAT[b.group] || {};
   b.catTitle = g.title; b.catIcon = g.icon; b.catBg = g.bg; b.catInk = g.ink;
   b.isAcc = /גרסה מונגשת/.test(b.name);
-  var ic = function (t) { return /מצגת/.test(t) ? ICON.speaker : /כלי/.test(t) ? ICON.toolbox : /מונגשת/.test(t) ? ICON.layers : /גופן/.test(t) ? ICON.type : ICON.check; };
-  var cl = function (t) { return /מצגת/.test(t) ? 'x-pres' : /כלי/.test(t) ? 'x-tools' : /מונגשת/.test(t) ? 'x-acc' : /גופן/.test(t) ? 'x-font' : ''; };
+  var ic = function (t) { return /ייחודי/.test(t) ? ICON.star : /מצגת/.test(t) ? ICON.speaker : /כלי/.test(t) ? ICON.toolbox : /מונגשת/.test(t) ? ICON.layers : /גופן/.test(t) ? ICON.type : ICON.check; };
+  var cl = function (t) { return /ייחודי/.test(t) ? 'x-uniq' : /מצגת/.test(t) ? 'x-pres' : /כלי/.test(t) ? 'x-tools' : /מונגשת/.test(t) ? 'x-acc' : /גופן/.test(t) ? 'x-font' : ''; };
   b.badgeIconPath = ic(b.badge || ''); b.badge2IconPath = ic(b.badge2 || ''); b.badgeCls = cl(b.badge || ''); b.badge2Cls = cl(b.badge2 || '');
   b.hasExtras = !!(b.levels || b.parts || b.levelSoon || b.hasBadge || b.hasBadge2);
 });
@@ -2202,6 +2203,7 @@ return {
   icons: ICON,
   auds: [{ key: 'all', title: 'כל החוברות' }, { key: 'h', title: 'לציבור החרדי' }].map(function (a) { return { title: a.title, count: booklets.filter(function (b) { return (a.key === 'h') === !!b.haredi; }).length, pressed: String(aud === a.key), pick: function () { self.setState({ aud: a.key, cat: 'all' }); } }; }),
   isHaredi: aud === 'h',
+  uniqCount: booklets.filter(function (b) { return b.haredi && /ייחודי/.test(b.badge || ''); }).length,
   accOnly: String(facc),
   toggleAcc: function () { self.setState({ acc: !facc }); },
   resultText: (shownCount === 1 ? 'מוצגת חוברת אחת' : 'מוצגות ' + shownCount + ' חוברות'),
