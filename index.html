@@ -2775,9 +2775,19 @@ return {
   var root = document.getElementById('site-root'), de = document.documentElement;
   var mq = window.matchMedia('(max-width:767px) and (min-height:421px)');
   var SCREEN = { '#home': 'home', '#booklets': 'booklets', '#haredi': 'booklets', '#custom': 'custom', '#about': 'about', '#contact': 'contact' };
+  /* כותרת ראשית לקוראי מסך: בנייד הכותרת של מסך הבית מוסתרת בשאר המסכים */
+  var TITLE = { '#booklets': 'חוברות למידה – כל החוברות', '#haredi': 'חוברות למידה לציבור החרדי', '#custom': 'חוברות למידה – התאמה אישית', '#about': 'חוברות למידה – קצת עליי', '#contact': 'חוברות למידה – יצירת קשר' };
+  function title(c) {
+    var m = document.getElementById('main'), e = document.getElementById('screen-h1'), t = mq.matches ? TITLE[c] : '';
+    if (!t) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('h1'); e.id = 'screen-h1'; e.className = 'sr-only'; }
+    if (e.textContent !== t) e.textContent = t;
+    if (m && m.firstChild !== e) m.insertBefore(e, m.firstChild);
+  }
   function mark() {
     var c = '#' + de.getAttribute('data-screen');
     if (c === '#booklets') { var h = root.querySelectorAll('.aud-tabs button')[1]; if (h && h.getAttribute('aria-pressed') === 'true') c = '#haredi'; }
+    title(c);
     root.querySelectorAll('.appbar a').forEach(function (a) {
       if (a.getAttribute('href') === c) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
