@@ -308,6 +308,54 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 .sheet-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#FFFFFF;display:grid;place-items:center;font-family:'Heebo','Assistant',Arial,sans-serif;font-weight:700;font-size:16px}
 .sheet .btn:focus-visible{outline-color:var(--brand-d)}
 [role=dialog][style*="inset: 0"]{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+/* סרגל החוברות: במחשב בצד ימין ונשאר במקום, בנייד מעל הרשימה */
+.lib [hidden]{display:none !important}
+.side-h{display:block;margin:0 0 8px;font-family:'Heebo','Assistant',Arial,sans-serif;font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}
+.side-block{margin-bottom:16px}
+.card-title{text-wrap:balance}
+.side-skip{position:absolute;right:-9999px}
+.side-skip:focus{position:static;display:block;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:var(--brand-d);color:#FFFFFF;font-weight:700;text-align:center}
+.q-box{position:relative;max-width:520px}
+.q-box>.ic{position:absolute;right:14px;top:14px;width:20px;height:20px;color:var(--brand-d);pointer-events:none}
+.q-box input{box-sizing:border-box;width:100%;height:48px;padding:0 44px 0 46px;border:1.5px solid #7C8794;border-radius:14px;background:#FFFFFF;color:var(--ink);font:600 17px 'Assistant',Arial,sans-serif}
+.q-box input::placeholder{color:#5B6572;font-weight:400;opacity:1}
+.q-box input:focus{outline:3px solid var(--brand-d);outline-offset:1px;border-color:var(--brand-d)}
+.q-x{position:absolute;left:2px;top:2px;width:44px;height:44px;border:0;background:none;border-radius:12px;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.cats .ci{display:grid;place-items:center;flex:none}
+.pill-f.zero:not([aria-pressed="true"]){color:#5B6572;background:var(--bg)}
+.lib .filter-row{min-height:44px;margin:0 0 18px;justify-content:flex-start}
+.lib .result{font-size:17px;font-weight:700;color:var(--ink)}
+.clear-all{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1.5px solid #BCDADD;border-radius:999px;background:#FFFFFF;color:var(--brand-d);font:700 16px 'Assistant',Arial,sans-serif;cursor:pointer}
+.clear-all:hover{background:var(--brand-soft)}
+.lib .empty p{margin:0 0 12px}.lib .empty .empty-t{font-size:20px;font-weight:700;color:var(--ink)}
+.lib-main:focus,.lib:focus{outline:none}
+.lib-main{scroll-margin-top:0;min-width:0}
+.side-acc .acc-note{display:block;margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+@media (min-width:1000px){
+.lib{display:grid;grid-template-columns:286px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:84px;box-sizing:border-box;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#CFC9BF transparent;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 14px 14px}
+.side-h{padding:0 4px}
+.side .filters{flex-direction:column;flex-wrap:nowrap;gap:4px;padding:0;margin:0;overflow:visible}
+.side .pill-f{width:100%;box-sizing:border-box;border-color:transparent;border-radius:12px;padding:5px 6px;gap:8px;text-align:start;line-height:1.25}
+.side .pill-f .t{flex:1 1 auto}
+.side .pill-f:hover{background:var(--brand-soft);border-color:transparent}
+.side .pill-f .cnt{font-size:14px;min-width:20px;text-align:center;padding:1px 5px}
+.side .cats .ci{width:32px;height:32px;border-radius:10px;background:var(--c)}
+.side .cats .ci .ic{color:var(--ct)}
+.side .pill-f[aria-pressed="true"]{background:var(--brand-d);color:#FFFFFF;font-weight:700}
+.side .pill-f[aria-pressed="true"]:hover{background:var(--brand-d)}
+.side .cats .pill-f[aria-pressed="true"] .ci{background:#FFFFFF}
+.side .pill-f[aria-pressed="true"] .t::after{content:"✓";content:"✓" / "";margin-inline-start:4px;font-weight:700}
+.side .aud-tabs{padding:4px;background:var(--bg);border-radius:14px;gap:2px}
+.side .aud-tabs .pill-f{padding:5px 12px}
+.side-acc{padding:0 4px}.side-block:last-child{margin-bottom:0}
+#booklets{scroll-margin-top:0}
+}
+@media (min-width:1360px){#booklets>.wrap,.topbar-in{max-width:1320px}}
+@media (min-width:1000px) and (max-height:900px){.side .pill-f{min-height:37px;padding-block:2px}.side-block{margin-bottom:6px}.side-h{margin-bottom:3px}.side{padding:12px 12px 8px;top:78px;max-height:calc(100vh - 88px)}.side .filters{gap:2px}.side .aud-tabs{padding:3px}.side .cats .ci{width:28px;height:28px}.side-acc .switch{min-height:38px}.side-acc .acc-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.q-box input{height:44px}.q-box>.ic{top:12px}.q-x{top:0}.lib-main{padding-top:0}}
+.lib .actions{grid-template-columns:.88fr 1.12fr}.lib .actions .btn{padding-inline:6px;gap:6px}
+@media (max-width:767px){.lib .cats{flex-wrap:nowrap}.aud-block{display:none}.side-block{margin-bottom:10px}}
+@media (forced-colors:active){.side .pill-f[aria-pressed="true"]{outline:3px solid Highlight;outline-offset:-3px}}
 </style>
 <style>html[data-swipe="1"] [role=dialog]{touch-action:pan-y pinch-zoom}
 @media (max-width:600px){.pres-stage{padding:0 8px 64px !important}.pres-nav{top:auto !important;bottom:6px;transform:none !important}}</style>
@@ -371,45 +419,63 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <p class="lead">לכל חוברת: תיאור קצר ועמודים לדוגמה. לקבלת החוברת המלאה – פנו אליי.</p>
 <p class="note">הפרטים שתשלחו ישמשו רק לשליחת החוברת ולמענה לפנייה, לפי <a href="privacy.html" style="font-weight:700">מדיניות הפרטיות</a>.</p>
 </div>
-<div id="haredi" class="filters aud-tabs" role="group" aria-label="בחירת קבוצת החוברות">
+<div class="lib" id="haredi">
+<aside class="side" aria-label="חיפוש וסינון חוברות">
+<a href="#lib-main" class="side-skip">דילוג אל החוברות</a>
+<div class="side-block side-search" role="search">
+<label for="lib-q" class="side-h">חיפוש חוברת</label>
+<div class="q-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20.5 20.5L16 16"></path></svg><input id="lib-q" type="text" enterkeyhint="search" autocomplete="off" placeholder="למשל: כסף, רגשות"><button type="button" class="q-x" aria-label="ניקוי החיפוש" hidden=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div>
+</div>
+<div class="side-block aud-block">
+<p class="side-h" id="aud-h">למי החוברות?</p>
+<div class="filters aud-tabs" role="group" aria-labelledby="aud-h">
 
-<button type="button" class="pill-f" aria-pressed="true">כל החוברות <span class="cnt">21</span></button>
+<button type="button" class="pill-f" aria-pressed="true"><span class="t">כל החוברות</span> <span class="cnt">21</span></button>
 
-<button type="button" class="pill-f" aria-pressed="false">לציבור החרדי <span class="cnt">25</span></button>
+<button type="button" class="pill-f" aria-pressed="false"><span class="t">לציבור החרדי</span> <span class="cnt">25</span></button>
 
 </div>
-
-<div class="filters" role="group" aria-label="סינון החוברות לפי תחום">
-
-<button type="button" class="pill-f" aria-pressed="true">הכל <span class="cnt">21</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M16.2 7.8l-2.1 6.3l-6.3 2.1l2.1-6.3z"></path></svg>כישורי חיים <span class="cnt">7</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5l1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>למידה רגשית־חברתית <span class="cnt">3</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M8 6h8v4H8z M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01"></path></svg>חשבון <span class="cnt">3</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>קריאה והבנת הנקרא <span class="cnt">1</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4 M4 20l1-4"></path></svg>כתיבה ואיות <span class="cnt">1</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 14.2H3.8z M12 21.5L3.8 7.3h16.4z"></path></svg>תנ"ך וחגים <span class="cnt">4</span></button>
-
-<button type="button" class="pill-f" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>יהדות <span class="cnt">2</span></button>
-
 </div>
-<div class="filter-row">
+<div class="side-block side-acc">
 <button type="button" class="switch" role="switch" aria-describedby="acc-note" aria-checked="false"><span class="track" aria-hidden="true"></span>גרסאות מונגשות בלבד</button>
-<p class="result" aria-hidden="true">מוצגות 21 חוברות</p>
 <p class="acc-note" id="acc-note">גרסה פשוטה יותר של חוברת קיימת, לתלמידים בתפקוד נמוך</p>
 </div>
+<div class="side-block">
+<p class="side-h" id="cat-h">בחירת תחום</p>
+<div class="filters cats" role="group" aria-labelledby="cat-h">
 
+<button type="button" class="pill-f" style="--c: #E3F1F2; --ct: #1F6470" data-cat="all" aria-pressed="true"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"></path></svg></span><span class="t">כל התחומים</span> <span class="cnt">21</span></button>
+
+<button type="button" class="pill-f" style="--c: #DDEFF0; --ct: #1F5F69" data-cat="life" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M16.2 7.8l-2.1 6.3l-6.3 2.1l2.1-6.3z"></path></svg></span><span class="t">כישורי חיים</span> <span class="cnt">7</span></button>
+
+<button type="button" class="pill-f" style="--c: #FBEFD0; --ct: #6B4E00" data-cat="sel" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5l1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span><span class="t">למידה רגשית־חברתית</span> <span class="cnt">3</span></button>
+
+<button type="button" class="pill-f" style="--c: #E4E8FB; --ct: #2F3E8F" data-cat="math" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M8 6h8v4H8z M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01"></path></svg></span><span class="t">חשבון</span> <span class="cnt">3</span></button>
+
+<button type="button" class="pill-f" style="--c: #E3F2E6; --ct: #1F6B3A" data-cat="read" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span class="t">קריאה והבנת הנקרא</span> <span class="cnt">1</span></button>
+
+<button type="button" class="pill-f" style="--c: #EDE9FE; --ct: #5B21B6" data-cat="write" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4 M4 20l1-4"></path></svg></span><span class="t">כתיבה ואיות</span> <span class="cnt">1</span></button>
+
+<button type="button" class="pill-f" style="--c: #FCE6D6; --ct: #8A3B12" data-cat="tanach" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2.5l8.2 14.2H3.8z M12 21.5L3.8 7.3h16.4z"></path></svg></span><span class="t">תנ"ך וחגים</span> <span class="cnt">4</span></button>
+
+<button type="button" class="pill-f" style="--c: #E0EAF8; --ct: #1E3F73" data-cat="judaism" aria-pressed="false"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span class="t">יהדות</span> <span class="cnt">2</span></button>
+
+</div>
+</div>
+</aside>
+<div class="lib-main" id="lib-main">
+
+<div class="filter-row">
+<p class="result" aria-hidden="true">מוצגות 21 חוברות</p>
+<button type="button" class="clear-all" hidden=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg>ניקוי הבחירה</button>
+</div>
+<div class="empty" hidden=""><p class="empty-t">לא נמצאו חוברות מתאימות.</p><p>אפשר לכתוב מילה אחרת, או ללחוץ על הכפתור ולראות את כל החוברות.</p><button type="button" class="btn btn-primary clear-all-2">הצגת כל החוברות</button></div>
 
 <div class="group" style="--c: #DDEFF0">
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M16.2 7.8l-2.1 6.3l-6.3 2.1l2.1-6.3z"></path></svg></span><span>כישורי חיים</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="15" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">שעון מחוגים</h4>
 
 
@@ -452,7 +518,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="14" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">מוגנות ברשת</h4>
 
 
@@ -495,7 +561,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="6" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">אוריינות דיגיטלית</h4>
 
 
@@ -530,7 +596,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="7" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">הכסף שלי</h4>
 
 
@@ -573,7 +639,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="13" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">הכסף שלי – גרסה מונגשת</h4>
 
 
@@ -616,7 +682,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="8" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">זהירות בדרכים</h4>
 
 
@@ -659,7 +725,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #DDEFF0; --ct: #1F5F69">
+<article class="card" data-b="9" style="--c: #DDEFF0; --ct: #1F5F69">
 <h4 class="card-title">זהירות בדרכים – גרסה מונגשת</h4>
 
 
@@ -709,7 +775,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5l1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span><span>למידה רגשית־חברתית</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #FBEFD0; --ct: #6B4E00">
+<article class="card" data-b="16" style="--c: #FBEFD0; --ct: #6B4E00">
 <h4 class="card-title">מה קורה לי בפנים? – חוברת 1</h4>
 
 
@@ -752,7 +818,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #FBEFD0; --ct: #6B4E00">
+<article class="card" data-b="17" style="--c: #FBEFD0; --ct: #6B4E00">
 <h4 class="card-title">מה קורה לי בפנים? – חוברת 2</h4>
 
 
@@ -795,7 +861,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #FBEFD0; --ct: #6B4E00">
+<article class="card" data-b="18" style="--c: #FBEFD0; --ct: #6B4E00">
 <h4 class="card-title">מה קורה לי בפנים? – חוברת 3</h4>
 
 
@@ -845,7 +911,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M8 6h8v4H8z M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01"></path></svg></span><span>חשבון</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #E4E8FB; --ct: #2F3E8F">
+<article class="card" data-b="12" style="--c: #E4E8FB; --ct: #2F3E8F">
 <h4 class="card-title">מספרים בכיס</h4>
 
 
@@ -880,7 +946,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #E4E8FB; --ct: #2F3E8F">
+<article class="card" data-b="10" style="--c: #E4E8FB; --ct: #2F3E8F">
 <h4 class="card-title">אחוזים בכיס</h4>
 
 
@@ -915,7 +981,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #E4E8FB; --ct: #2F3E8F">
+<article class="card" data-b="11" style="--c: #E4E8FB; --ct: #2F3E8F">
 <h4 class="card-title">שברים בכיס</h4>
 
 
@@ -957,7 +1023,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span>קריאה והבנת הנקרא</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #E3F2E6; --ct: #1F6B3A">
+<article class="card" data-b="0" style="--c: #E3F2E6; --ct: #1F6B3A">
 <h4 class="card-title">קריאה פעילה</h4>
 
 
@@ -1007,7 +1073,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4 M4 20l1-4"></path></svg></span><span>כתיבה ואיות</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #EDE9FE; --ct: #5B21B6">
+<article class="card" data-b="1" style="--c: #EDE9FE; --ct: #5B21B6">
 <h4 class="card-title">בלש המילים 1 – כל אות במקומה</h4>
 
 
@@ -1057,7 +1123,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 14.2H3.8z M12 21.5L3.8 7.3h16.4z"></path></svg></span><span>תנ"ך וחגים</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #FCE6D6; --ct: #8A3B12">
+<article class="card" data-b="2" style="--c: #FCE6D6; --ct: #8A3B12">
 <h4 class="card-title">בראשית</h4>
 
 
@@ -1100,7 +1166,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #FCE6D6; --ct: #8A3B12">
+<article class="card" data-b="3" style="--c: #FCE6D6; --ct: #8A3B12">
 <h4 class="card-title">בראשית – גרסה מונגשת</h4>
 
 
@@ -1143,7 +1209,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #FCE6D6; --ct: #8A3B12">
+<article class="card" data-b="4" style="--c: #FCE6D6; --ct: #8A3B12">
 <h4 class="card-title">חנוכה – חג האורים</h4>
 
 
@@ -1186,7 +1252,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #FCE6D6; --ct: #8A3B12">
+<article class="card" data-b="5" style="--c: #FCE6D6; --ct: #8A3B12">
 <h4 class="card-title">חנוכה – גרסה מונגשת</h4>
 
 
@@ -1236,7 +1302,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span>יהדות</span></h3>
 <div class="grid">
 
-<article class="card" style="--c: #E0EAF8; --ct: #1E3F73">
+<article class="card" data-b="19" style="--c: #E0EAF8; --ct: #1E3F73">
 <h4 class="card-title">מושגים ביהדות – חוברת 1</h4>
 
 
@@ -1271,7 +1337,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 
 </article>
 
-<article class="card" style="--c: #E0EAF8; --ct: #1E3F73">
+<article class="card" data-b="20" style="--c: #E0EAF8; --ct: #1E3F73">
 <h4 class="card-title">מושגים ביהדות – חוברת 2</h4>
 
 
@@ -1309,6 +1375,8 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 </div>
 </div>
 
+</div>
+</div>
 </div>
 </section>
 
@@ -1397,7 +1465,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <div class="wrap topbar-in">
 <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg></span><span>חוברות למידה | אביאל עמר</span></div>
 <nav aria-label="תפריט ראשי" class="nav-desk">
-<a href="#booklets">החוברות</a>
+<a href="#booklets" onClick="{{navGo}}">החוברות</a>
 <a href="#haredi" class="nav-h" onClick="{{navGo}}">לציבור החרדי</a>
 <a href="#custom">חוברת בהתאמה אישית</a>
 <a href="#about">קצת עליי</a>
@@ -1460,29 +1528,47 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <p class="lead">לכל חוברת: תיאור קצר ועמודים לדוגמה. לקבלת החוברת המלאה – פנו אליי.</p>
 <p class="note">הפרטים שתשלחו ישמשו רק לשליחת החוברת ולמענה לפנייה, לפי <a href="privacy.html" style="font-weight:700">מדיניות הפרטיות</a>.</p>
 </div>
-<div id="haredi" class="filters aud-tabs" role="group" aria-label="בחירת קבוצת החוברות">
+<div class="lib" id="haredi">
+<aside class="side" aria-label="חיפוש וסינון חוברות">
+<a href="#lib-main" class="side-skip" onClick="{{toResults}}">דילוג אל החוברות</a>
+<div class="side-block side-search" role="search">
+<label for="lib-q" class="side-h">חיפוש חוברת</label>
+<div class="q-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20.5 20.5L16 16"></path></svg><input id="lib-q" type="text" enterkeyhint="search" autocomplete="off" placeholder="למשל: כסף, רגשות"><button type="button" class="q-x" aria-label="ניקוי החיפוש" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button></div>
+</div>
+<div class="side-block aud-block">
+<p class="side-h" id="aud-h">למי החוברות?</p>
+<div class="filters aud-tabs" role="group" aria-labelledby="aud-h">
 <template data-sc="for" list="{{auds}}" as="a">
-<button type="button" class="pill-f" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}">{{a.title}} <span class="cnt">{{a.count}}</span></button>
+<button type="button" class="pill-f" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}"><span class="t">{{a.title}}</span> <span class="cnt">{{a.count}}</span></button>
 </template>
 </div>
-<template data-sc="if" value="{{isHaredi}}"><p class="note aud-note">גרסאות בנים של החוברות: לשון זכר בלבד, בלי איורים של בנות ונשים, ובמקום שיש איורים של בנים – בלבוש חרדי. החומר הלימודי זהה לחוברות הרגילות, חוץ מ„מושגים ביהדות”: בה גם ההסברים הותאמו לציבור החרדי. בנוסף, יש כאן {{uniqCount}} חוברות שנכתבו במיוחד לציבור החרדי, ועליהן התגית „ייחודי לציבור החרדי”.</p></template>
-<div class="filters" role="group" aria-label="סינון החוברות לפי תחום">
-<template data-sc="for" list="{{filters}}" as="f">
-<button type="button" class="pill-f" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}"><template data-sc="if" value="{{f.hasIcon}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{f.iconPath}}"></path></svg></template>{{f.title}} <span class="cnt">{{f.count}}</span></button>
-</template>
 </div>
-<div class="filter-row">
+<div class="side-block side-acc">
 <button type="button" class="switch" role="switch" aria-describedby="acc-note" aria-checked="{{accOnly}}" onClick="{{toggleAcc}}"><span class="track" aria-hidden="true"></span>גרסאות מונגשות בלבד</button>
-<p class="result" aria-hidden="true">{{resultText}}</p>
 <p class="acc-note" id="acc-note">גרסה פשוטה יותר של חוברת קיימת, לתלמידים בתפקוד נמוך</p>
 </div>
-<template data-sc="if" value="{{noResults}}"><div class="empty">אין חוברות שמתאימות לבחירה הזו. אפשר לבחור תחום אחר או לכבות את הסינון.</div></template>
+<div class="side-block">
+<p class="side-h" id="cat-h">בחירת תחום</p>
+<div class="filters cats" role="group" aria-labelledby="cat-h">
+<template data-sc="for" list="{{filters}}" as="f">
+<button type="button" class="pill-f" style="--c: {{f.bg}}; --ct: {{f.ink}}" data-cat="{{f.key}}" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}"><span class="ci" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="{{f.iconPath}}"></path></svg></span><span class="t">{{f.title}}</span> <span class="cnt">{{f.count}}</span></button>
+</template>
+</div>
+</div>
+</aside>
+<div class="lib-main" id="lib-main">
+<template data-sc="if" value="{{isHaredi}}"><p class="note aud-note">גרסאות בנים של החוברות: לשון זכר בלבד, בלי איורים של בנות ונשים, ובמקום שיש איורים של בנים – בלבוש חרדי. החומר הלימודי זהה לחוברות הרגילות, חוץ מ„מושגים ביהדות”: בה גם ההסברים הותאמו לציבור החרדי. בנוסף, יש כאן {{uniqCount}} חוברות שנכתבו במיוחד לציבור החרדי, ועליהן התגית „ייחודי לציבור החרדי”.</p></template>
+<div class="filter-row">
+<p class="result" aria-hidden="true">{{resultText}}</p>
+<button type="button" class="clear-all" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg>ניקוי הבחירה</button>
+</div>
+<div class="empty" hidden><p class="empty-t">לא נמצאו חוברות מתאימות.</p><p>אפשר לכתוב מילה אחרת, או ללחוץ על הכפתור ולראות את כל החוברות.</p><button type="button" class="btn btn-primary clear-all-2">הצגת כל החוברות</button></div>
 <template data-sc="for" list="{{groups}}" as="g">
 <div class="group" style="--c: {{g.bg}}">
 <h3 class="group-title"><span class="ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{g.iconPath}}"></path></svg></span><span>{{g.title}}</span></h3>
 <div class="grid">
 <template data-sc="for" list="{{g.items}}" as="b">
-<article class="card" style="--c: {{b.catBg}}; --ct: {{b.catInk}}">
+<article class="card" data-b="{{b.idx}}" style="--c: {{b.catBg}}; --ct: {{b.catInk}}">
 <h4 class="card-title">{{b.name}}</h4>
 <template data-sc="if" value="{{b.soon}}"><span class="extra">בקרוב</span></template>
 <template data-sc="if" value="{{b.notSoon}}">
@@ -1524,6 +1610,8 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 </div>
 </div>
 </template>
+</div>
+</div>
 </div>
 </section>
 
@@ -2457,7 +2545,7 @@ var CAT = {};
 GROUPS.forEach(function (g) { CAT[g.key] = g; });
 booklets.forEach(function (b) {
   var g = CAT[b.group] || {};
-  b.catTitle = g.title; b.catIcon = g.icon; b.catBg = g.bg; b.catInk = g.ink;
+  b.idx = String(booklets.indexOf(b)); b.catTitle = g.title; b.catIcon = g.icon; b.catBg = g.bg; b.catInk = g.ink;
   b.isAcc = /גרסה מונגשת/.test(b.name);
   var ic = function (t) { return /ייחודי/.test(t) ? ICON.star : /מצגת/.test(t) ? ICON.speaker : /כלי/.test(t) ? ICON.toolbox : /מונגשת/.test(t) ? ICON.layers : /גופן/.test(t) ? ICON.type : ICON.check; };
   var cl = function (t) { return /ייחודי/.test(t) ? 'x-uniq' : /מצגת/.test(t) ? 'x-pres' : /כלי/.test(t) ? 'x-tools' : /מונגשת/.test(t) ? 'x-acc' : /גופן/.test(t) ? 'x-font' : ''; };
@@ -2476,11 +2564,18 @@ var groups = GROUPS.map(function (g) {
 }).filter(function (g) { return g.items.length > 0; });
 var shownCount = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
 var pick = function (k) { return function () { self.setState({ cat: k }); }; };
-var filters = [{ key: 'all', title: 'הכל', icon: '', hasIcon: false, count: booklets.filter(passAcc).length }].concat(GROUPS.map(function (g) {
-  return { key: g.key, title: g.title, icon: g.icon, iconPath: g.iconPath, hasIcon: true, count: booklets.filter(function (b) { return b.group === g.key && passAcc(b); }).length };
+var filters = [{ key: 'all', title: 'כל התחומים', icon: '', iconPath: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z', bg: '#E3F1F2', ink: '#1F6470', hasIcon: true, count: booklets.filter(passAcc).length }].concat(GROUPS.map(function (g) {
+  return { key: g.key, title: g.title, icon: g.icon, iconPath: g.iconPath, bg: g.bg, ink: g.ink, hasIcon: true, count: booklets.filter(function (b) { return b.group === g.key && passAcc(b); }).length };
 })).filter(function (f) { return f.key === 'all' || booklets.some(function (b) { return b.group === f.key && passAud(b); }); }).map(function (f) {
   return Object.assign(f, { pressed: String(fcat === f.key), pick: pick(f.key) });
 });
+/* מאגר לחיפוש: שם, תחום, תיאור, יחידות, קהל, תגיות וטבלאות הנושאים */
+window.libData = booklets.filter(passAcc).map(function (b) {
+  var sp = SPECS[b.spec] || {}, t = [b.name, b.catTitle, b.desc, b.units, b.audience, b.series, b.badge, b.badge2, sp.tags];
+  (sp.blocks || []).forEach(function (bl) { (bl.cards || []).forEach(function (c) { t.push(c.title); }); (bl.rows || []).forEach(function (r) { t.push(r.join(' ')); }); });
+  return { idx: b.idx, cat: b.group, text: t.filter(Boolean).join(' | ') };
+});
+window.libOn = fcat !== 'all' || facc;
 var heroPages = [
   { cls: 'pg1', src: 'thumbs/cda1621926343922e0212ac3fd477ca0.jpg' },
   { cls: 'pg2', src: 'thumbs/9d8c809d6cfbd763e1cb2af9448db799.jpg' },
@@ -2536,7 +2631,7 @@ return {
   accOnly: String(facc),
   toggleAcc: function () { self.setState({ acc: !facc }); },
   resultText: (shownCount === 1 ? 'מוצגת חוברת אחת' : 'מוצגות ' + shownCount + ' חוברות'),
-  noResults: shownCount === 0,
+  toResults: function (e) { e.preventDefault(); var m = document.getElementById('lib-main'); m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); m.scrollIntoView({ block: 'start' }); },
   heroPages: heroPages,
   menuOpen: menuOpen,
   menuClosed: !menuOpen,
@@ -2663,6 +2758,7 @@ return {
   };
   render();
   window.siteState = function (p) { comp.setState(p); };
+  window.siteState2 = function (p) { Object.assign(comp.state, p); };
 
   // swipe between sample pages (viewer open, not zoomed); RTL: finger left->right = next page
   var sx = null, sy = null, lx = null, ly = null, multi = false;
@@ -2849,6 +2945,65 @@ return {
     var b = root.querySelector('.sheet .btn'); if (b) { e.preventDefault(); b.click(); }
   });
   if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {}); });
+})();
+</script>
+<script>
+/* סרגל החוברות: חיפוש, ניקוי הבחירה, ושמירת מקום הגלילה */
+(function () {
+  var root = document.getElementById('site-root'), live = document.getElementById('sr-status'), q = '', timer = 0;
+  var wide = window.matchMedia('(min-width:1000px)');
+  var $ = function (s) { return root.querySelector(s); };
+  function norm(t) { return String(t).toLowerCase().replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, '').replace(/["'\u05F3\u05F4\u201C-\u201F\u2018\u2019]/g, '').replace(/[^0-9a-z\u05D0-\u05EA]+/g, ' ').trim(); }
+  /* מילה נמצאת אם היא בתחילת מילה, או אחרי אות שימוש אחת או שתיים (הכסף, ובחשבון) */
+  function test(words, text) { return words.every(function (w) { return new RegExp('(^| )[ובהלמשכ]{0,2}' + w).test(text); }); }
+  /* רבים ויחיד: רגשות / רגשית / רגש. ראשי תיבות (רש"י) – מילה שלמה בלבד */
+  function wordsOf(t) { return t.split(/\s+/).map(function (r) { var end = /[א-ת]["״][א-ת]$/.test(r); return norm(r).split(' ').filter(Boolean).map(function (w) { var m = /^(.{3,})(ות|ים|ית)$/.exec(w); return end ? w + '( |$)' : m ? '(' + w + '|' + m[1] + '(ה|ת|י|ית|יות|ים|ות)?( |$))' : w; }); }).reduce(function (a, b) { return a.concat(b); }, []); }
+  function apply() {
+    var words = wordsOf(q), hit = {}, n = {}, all = 0;
+    window.libData.forEach(function (d) { if (test(words, norm(d.text))) { hit[d.idx] = 1; n[d.cat] = (n[d.cat] || 0) + 1; all++; } });
+    var shown = 0;
+    root.querySelectorAll('.lib .group').forEach(function (g) {
+      var k = 0;
+      g.querySelectorAll('.card').forEach(function (c) { var y = !!hit[c.dataset.b]; c.hidden = !y; if (y) k++; });
+      g.hidden = !k; shown += k;
+    });
+    root.querySelectorAll('.cats .pill-f').forEach(function (b) {
+      var c = b.dataset.cat === 'all' ? all : (n[b.dataset.cat] || 0);
+      b.querySelector('.cnt').textContent = c; b.classList.toggle('zero', !c);
+    });
+    $('.result').textContent = shown === 1 ? 'מוצגת חוברת אחת' : shown ? 'מוצגות ' + shown + ' חוברות' : 'לא נמצאו חוברות';
+    $('.empty').hidden = shown > 0;
+    $('.clear-all').hidden = !(shown && (words.length || window.libOn));
+    $('.q-x').hidden = !q;
+  }
+  function say() { clearTimeout(timer); timer = setTimeout(function () { live.textContent = $('.result').textContent; }, 700); }
+  /* אחרי בחירה: חוזרים לראש הרשימה, אם כבר גללו מתחתיו */
+  function top() {
+    var m = $('.lib-main'); if (!wide.matches || m.getBoundingClientRect().top >= 60) return;
+    m.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  function clear() { q = ''; window.siteState({ cat: 'all', acc: false }); top(); var i = $('#lib-q'); if (i && wide.matches) i.focus({ preventScroll: true }); else { var m = $('.lib-main'); m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } say(); }
+  var orig = window.render;
+  window.render = function () {
+    var s = $('.side'), y = s ? s.scrollTop : 0;
+    orig();
+    $('.side').scrollTop = y; $('#lib-q').value = q; apply();
+    if (/^מוצג/.test(live.textContent)) live.textContent = $('.result').textContent;
+  };
+  /* קישור מהתפריט ל"החוברות" או "לציבור החרדי" – מתחילים מרשימה מלאה */
+  root.addEventListener('click', function (e) { if (e.target.closest('a[href="#booklets"],a[href="#haredi"]')) { q = ''; window.siteState2({ acc: false, cat: 'all' }); } }, true);
+  root.addEventListener('input', function (e) { if (e.target.id !== 'lib-q') return; q = e.target.value; apply(); top(); say(); });
+  root.addEventListener('keydown', function (e) {
+    if (e.target.id !== 'lib-q') return;
+    if (e.key === 'Escape' && q) { e.preventDefault(); q = e.target.value = ''; apply(); say(); }
+    if (e.key === 'Enter' && !wide.matches) e.target.blur();
+  });
+  root.addEventListener('click', function (e) {
+    if (e.target.closest('.q-x')) { q = $('#lib-q').value = ''; apply(); say(); $('#lib-q').focus(); }
+    else if (e.target.closest('.clear-all,.clear-all-2')) clear();
+    else if (e.target.closest('.side .pill-f,.side .switch')) { top(); say(); }
+  });
+  window.render();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4006e3a48be24a8b938171188aaf41ed"}'></script><!-- End Cloudflare Web Analytics -->
