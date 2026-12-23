@@ -2634,7 +2634,7 @@ var filters = [{ key: 'all', title: 'כל התחומים', icon: '', iconPath: '
 });
 /* מאגר לחיפוש: שם, תחום, תיאור, יחידות, קהל, תגיות וטבלאות הנושאים */
 window.libData = booklets.filter(passAcc).map(function (b) {
-  var sp = SPECS[b.spec] || {}, t = [b.name, b.catTitle, b.desc, b.units, b.audience, b.series, b.badge, b.badge2, sp.tags];
+  var sp = SPECS[b.spec] || {}, t = [b.name, b.catTitle, b.desc, b.units, b.audience, b.series, b.badge, b.badge2, sp.tags]; if (/תמיכה רבה/.test(b.audience || '')) t.push('תפקוד נמוך'); /* מילת חיפוש נסתרת, לא מוצגת באתר */
   (sp.blocks || []).forEach(function (bl) { (bl.cards || []).forEach(function (c) { t.push(c.title); }); (bl.rows || []).forEach(function (r) { t.push(r.join(' ')); }); });
   return { idx: b.idx, cat: b.group, text: t.filter(Boolean).join(' | ') };
 });
