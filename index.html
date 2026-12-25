@@ -2868,12 +2868,14 @@ var heroPages = [
 ];
 var menuOpen = !!st.menu;
 var W = function (a) { return (a || []).map(function (t) { return { t: t }; }); };
+/* מספר החוברת נשאר צמוד למילה "חוברת" כשהכותרת יורדת שורה */
+var NB = function (n) { return n.replace(/חוברת (\d)/g, 'חוברת\u00a0$1'); };
 var sbk = (typeof st.sb === 'number') ? list[st.sb] : null;
 var sraw = sbk && sbk.spec ? SPECS[sbk.spec] : null;
 var spec = { waLink: '', name: '', color: '#FFFFFF', tint: '#FFFFFF', tags: '', about: [], audience: [], audienceBullets: [], audienceAfter: [], blocks: [], hasBullets: false, hasSamples: false, openGallery: function () {}, hasPres: false, presText: [], openPres: function () {}, hasTools: false, toolsTitle: '', toolsIntro: '', tools: [] };
 if (sraw) {
   spec = {
-    name: sbk.name, catBg: (CAT[sbk.group] || {}).bg, catInk: (CAT[sbk.group] || {}).ink, catTitle: (CAT[sbk.group] || {}).title, catIconPath: (CAT[sbk.group] || {}).iconPath, color: sbk.color, tint: sbk.tint, tags: sraw.tags,
+    name: NB(sbk.name), catBg: (CAT[sbk.group] || {}).bg, catInk: (CAT[sbk.group] || {}).ink, catTitle: (CAT[sbk.group] || {}).title, catIconPath: (CAT[sbk.group] || {}).iconPath, color: sbk.color, tint: sbk.tint, tags: sraw.tags,
     waLink: WA(sbk.waName || sbk.name),
     about: W(sraw.about), audience: W(sraw.audience), audienceBullets: W(sraw.audienceBullets), audienceAfter: W(sraw.audienceAfter),
     hasBullets: !!(sraw.audienceBullets && sraw.audienceBullets.length),
@@ -2957,7 +2959,7 @@ return {
   spec: spec,
   closeSpec: function () { self.setState({ sb: null }); },
   viewerOpen: !!(vb && vs.length),
-  viewerTitle: vb ? ('עמודים לדוגמה – ' + vb.name) : '',
+  viewerTitle: vb ? ('עמודים לדוגמה – ' + NB(vb.name)) : '',
   viewerSrc: cur.src,
   viewerAlt: cur.alt,
   viewerCap: cur.caption,
@@ -2970,7 +2972,7 @@ return {
   nextPage: go(1),
   prevPage: go(-1),
   presOpen: !!(pvb && ps.length),
-  presTitle: pvb ? ('מצגת לדוגמה – ' + pvb.name) : '',
+  presTitle: pvb ? ('מצגת לדוגמה – ' + NB(pvb.name)) : '',
   presSrc: pcur.src,
   presAlt: pcur.alt,
   presAudio: pcur.audio,
