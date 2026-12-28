@@ -283,8 +283,29 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 .p-audio audio{flex:1 1 0;min-width:0;width:100%;max-width:none !important}
 }
 /* אפליקציה: כפתור שליחה לאחרים, רק בנייד */
-.btn-share{display:none}
-@media (max-width:767px) and (min-height:421px){.btn-share{display:inline-flex}}
+.btn-share,.nav-mob .btn-share{display:none}
+@media (max-width:767px) and (min-height:421px){.nav-mob .btn-share{display:flex;color:var(--brand-d);border-bottom:2px solid #BCDADD}}
+/* מסך הבית בנייד: שערים, שורת כותב ותחומים, כפתור ראשי אחד */
+.home-by,.home-info,.hero-art .pg-m{display:none}
+@media (max-width:767px) and (min-height:421px){
+.hero{padding:26px 0 30px}
+.hero-in{gap:20px;grid-template-columns:minmax(0,1fr)}
+.hero h1{margin-bottom:12px}
+.hero-sub{font-size:17.5px;line-height:1.6;margin-bottom:10px}
+.home-by{display:block;margin:0 0 4px;font-size:16px;font-weight:700;line-height:1.5;color:var(--brand-d);text-wrap:balance}
+.home-info{display:block;margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--ink);text-wrap:balance}
+.hero-btns .btn{width:100%;box-sizing:border-box;justify-content:center}
+.hero-btns .btn-dup{display:none}
+.hero-art{display:block;height:218px;width:330px;max-width:100%;margin:0 auto}
+.hero-art .pg{width:122px;padding:4px}
+.hero-art .pg1:not(.pg-m){display:none}
+.hero-art .pg-m{display:block}
+.hero-art .pg1{top:22px;right:4%}
+.hero-art .pg2{top:8px;right:31.5%}
+.hero-art .pg3{top:28px;right:59%}
+.hero-art .blob{inset:16px 20px 6px}
+.hero-art .dot{display:none}
+}
 /* אפליקציה: קוד לסריקה, רק במחשב */
 .app-qr{display:none}
 @media (min-width:1180px){
@@ -393,12 +414,13 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <div>
 <h1>חוברות למידה מותאמות לתלמידים <span class="hl">על הרצף</span></h1>
 <p class="hero-sub">חוברות שנכתבו ונבנו לתלמידים עם אוטיזם בבית ספר תקשורתי, ברמות תפקוד שונות: שפה פשוטה, מבנה קבוע והתקדמות בשלבים.</p>
+<p class="home-by">מאת אביאל עמר, מחנך עם&nbsp;14&nbsp;שנות&nbsp;ניסיון ותואר שני בחינוך מיוחד</p>
+<p class="home-info">כישורי חיים, חשבון, קריאה, תנ"ך ועוד. מוכנות להדפסה.</p>
 <div class="hero-btns">
 <a href="#booklets" class="btn btn-primary btn-lg">לצפייה בחוברות</a>
-<a href="#custom" class="btn btn-ghost btn-lg">התאמת חוברת אישית</a>
-<a href="#haredi" class="btn btn-ghost btn-lg">חוברות לציבור החרדי</a>
+<a href="#custom" class="btn btn-ghost btn-lg btn-dup">התאמת חוברת אישית</a>
+<a href="#haredi" class="btn btn-ghost btn-lg btn-dup">חוברות לציבור החרדי</a>
 <button type="button" class="btn btn-install btn-lg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
-<button type="button" class="btn btn-ghost btn-lg btn-share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4"></path></svg>שליחת האפליקציה לאחרים</button>
 </div>
 <div class="app-qr"><img src="img/app-qr.svg" alt="קוד QR לפתיחת אתר החוברות בטלפון" width="116" height="116" loading="lazy" decoding="async"><div><b>יש גם אפליקציה לטלפון</b><p>סורקים את הקוד במצלמת הטלפון, ולוחצים על "התקנת האפליקציה".</p></div></div>
 </div>
@@ -407,7 +429,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <span class="dot" style="width:18px;height:18px;background:#F4A261;top:24px;left:40px"></span>
 <span class="dot" style="width:12px;height:12px;background:#2A7B88;bottom:40px;right:20px"></span>
 <span class="dot" style="width:26px;height:26px;background:#E9C46A;bottom:20px;left:110px;opacity:.7"></span>
-<div class="pg pg1"><img src="thumbs/cda1621926343922e0212ac3fd477ca0.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg pg2"><img src="thumbs/a7e2556cf8991fef633f32bf3b2786ce.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg pg3"><img src="thumbs/cf8c86cf561fc8fe7fecee202b833eb2.jpg" alt="" loading="lazy" decoding="async"></div>
+<div class="pg pg1 pg-m"><img src="thumbs/a6f386915fcd0e60ca4b7cb7ba5d5ff0.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg pg1"><img src="thumbs/cda1621926343922e0212ac3fd477ca0.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg pg2"><img src="thumbs/a7e2556cf8991fef633f32bf3b2786ce.jpg" alt="" loading="lazy" decoding="async"></div><div class="pg pg3"><img src="thumbs/cf8c86cf561fc8fe7fecee202b833eb2.jpg" alt="" loading="lazy" decoding="async"></div>
 </div>
 </div>
 </section>
@@ -1725,6 +1747,7 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <a href="terms.html" class="small">תנאי שימוש</a>
 <a href="mailto:aviel849@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%91%D7%A0%D7%95%D7%A9%D7%90%20%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA" class="small">פנייה בנושא פרטיות</a>
 <button type="button" class="btn btn-install" onClick="{{openInstall}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
+<button type="button" class="btn btn-ghost btn-share" onClick="{{shareApp}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4"></path></svg>שליחת האפליקציה לאחרים</button>
 <a href="https://wa.me/972502742033?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%90%D7%AA%D7%A8%20%D7%94%D7%97%D7%95%D7%91%D7%A8%D7%95%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%97%D7%95%D7%91%D7%A8%D7%AA%20%F0%9F%98%8A%0A%D7%A9%D7%9D%20%D7%9E%D7%9C%D7%90%3A%20%0A%D7%9B%D7%AA%D7%95%D7%91%D7%AA%20%D7%9E%D7%99%D7%99%D7%9C%3A%20%0A%D7%94%D7%97%D7%95%D7%91%D7%A8%D7%AA%20%D7%A9%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%AA%20%D7%90%D7%95%D7%AA%D7%99%3A%20" target="_blank" rel="noopener" class="btn btn-wa" aria-label="שלחו הודעה בוואטסאפ (נפתח בוואטסאפ)"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>שלחו הודעה בוואטסאפ</a>
 </nav>
 </template>
@@ -1736,12 +1759,13 @@ html[data-screen=home] #home,html[data-screen=booklets] #booklets,html[data-scre
 <div>
 <h1>חוברות למידה מותאמות לתלמידים <span class="hl">על הרצף</span></h1>
 <p class="hero-sub">חוברות שנכתבו ונבנו לתלמידים עם אוטיזם בבית ספר תקשורתי, ברמות תפקוד שונות: שפה פשוטה, מבנה קבוע והתקדמות בשלבים.</p>
+<p class="home-by">מאת אביאל עמר, מחנך עם&nbsp;14&nbsp;שנות&nbsp;ניסיון ותואר שני בחינוך מיוחד</p>
+<p class="home-info">כישורי חיים, חשבון, קריאה, תנ"ך ועוד. מוכנות להדפסה.</p>
 <div class="hero-btns">
 <a href="#booklets" class="btn btn-primary btn-lg" onClick="{{navGo}}">לצפייה בחוברות</a>
-<a href="#custom" class="btn btn-ghost btn-lg" onClick="{{navGo}}">התאמת חוברת אישית</a>
-<a href="#haredi" class="btn btn-ghost btn-lg" onClick="{{navGo}}">חוברות לציבור החרדי</a>
+<a href="#custom" class="btn btn-ghost btn-lg btn-dup" onClick="{{navGo}}">התאמת חוברת אישית</a>
+<a href="#haredi" class="btn btn-ghost btn-lg btn-dup" onClick="{{navGo}}">חוברות לציבור החרדי</a>
 <button type="button" class="btn btn-install btn-lg" onClick="{{openInstall}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10.5l5 5 5-5 M4 20h16"></path></svg>התקנת האפליקציה</button>
-<button type="button" class="btn btn-ghost btn-lg btn-share" onClick="{{shareApp}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4"></path></svg>שליחת האפליקציה לאחרים</button>
 </div>
 <div class="app-qr"><img src="img/app-qr.svg" alt="קוד QR לפתיחת אתר החוברות בטלפון" width="116" height="116" loading="lazy" decoding="async"><div><b>יש גם אפליקציה לטלפון</b><p>סורקים את הקוד במצלמת הטלפון, ולוחצים על "התקנת האפליקציה".</p></div></div>
 </div>
@@ -2947,6 +2971,7 @@ window.libData = booklets.filter(passAcc).map(function (b) {
 });
 window.libOn = fcat !== 'all' || facc;
 var heroPages = [
+  { cls: 'pg1 pg-m', src: 'thumbs/a6f386915fcd0e60ca4b7cb7ba5d5ff0.jpg' },
   { cls: 'pg1', src: 'thumbs/cda1621926343922e0212ac3fd477ca0.jpg' },
   { cls: 'pg2', src: 'thumbs/a7e2556cf8991fef633f32bf3b2786ce.jpg' },
   { cls: 'pg3', src: 'thumbs/cf8c86cf561fc8fe7fecee202b833eb2.jpg' }
